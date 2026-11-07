@@ -35,28 +35,29 @@ in {
         });
     };
 
-    config.den.aspects.ai.provides.skills = mapAttrs (
-        name: r: {
-            homeManager = {
-                config,
-                lib,
-                ...
-            }:
-                {
-                    config.my.ai.providers.${name}.skills =
-                        if r.select != null
-                        then someSkills r.src config.my.ai.skills.${name}
-                        else allSkills r.src;
-                }
-                // optionalAttrs (r.select != null) {
-                    options.my.ai.skills.${name} = lib.mkOption {
-                        type = lib.types.listOf lib.types.str;
-                        default = r.select;
-                        example = r.select ++ ["ai-engineer"];
-                        description = "Skills to enable from the ${name} collection (directory names under skills/).";
+    config.den.aspects.ai.provides.skills =
+        mapAttrs (
+            name: r: {
+                homeManager = {
+                    config,
+                    lib,
+                    ...
+                }:
+                    {
+                        config.my.ai.providers.${name}.skills =
+                            if r.select != null
+                            then someSkills r.src config.my.ai.skills.${name}
+                            else allSkills r.src;
+                    }
+                    // optionalAttrs (r.select != null) {
+                        options.my.ai.skills.${name} = lib.mkOption {
+                            type = lib.types.listOf lib.types.str;
+                            default = r.select;
+                            example = r.select ++ ["ai-engineer"];
+                            description = "Skills to enable from the ${name} collection (directory names under skills/).";
+                        };
                     };
-                };
-        }
-    )
-    repos;
+            }
+        )
+        repos;
 }

@@ -20,11 +20,12 @@
             types
             ;
         cfg = config.my.audio;
-        devicesList = mapAttrsToList (name: device: {
-            inherit name;
-            inherit (device) type match profile disabledNodes;
-        })
-        cfg.devices;
+        devicesList =
+            mapAttrsToList (name: device: {
+                inherit name;
+                inherit (device) type match profile disabledNodes;
+            })
+            cfg.devices;
         mkDeviceRule = d: {
             matches = [d.match];
             actions.update-props = {

@@ -13,32 +13,33 @@
             packages = [pkgs.prismlauncher];
 
             file.".local/share/PrismLauncher/themes/Catppuccin-Macchiato".source = "${catpuccin-theme}/Catppuccin-Macchiato";
-            activation.setPrismLauncherTheme = lib.hm.dag.entryAfter ["writeBoundary"]
-            # bash
-            ''
-                config_file="$HOME/.local/share/PrismLauncher/prismlauncher.cfg"
+            activation.setPrismLauncherTheme =
+                lib.hm.dag.entryAfter ["writeBoundary"]
+                # bash
+                ''
+                    config_file="$HOME/.local/share/PrismLauncher/prismlauncher.cfg"
 
-                # Ensure the config file exists
-                mkdir -p "$(dirname "$config_file")"
-                touch "$config_file"
+                    # Ensure the config file exists
+                    mkdir -p "$(dirname "$config_file")"
+                    touch "$config_file"
 
-                # Define key-value pairs to update
-                declare -A settings=(
-                    ["ApplicationTheme"]="Catppuccin-Macchiato"
-                    ["BackgroundCat"]="teawie"
-                    ["IconTheme"]="pe_light"
-                )
+                    # Define key-value pairs to update
+                    declare -A settings=(
+                        ["ApplicationTheme"]="Catppuccin-Macchiato"
+                        ["BackgroundCat"]="teawie"
+                        ["IconTheme"]="pe_light"
+                    )
 
-                # Loop through settings and update them
-                for key in "''${!settings[@]}"; do
-                    value="''${settings[$key]}"
-                    if grep -q "^$key=" "$config_file"; then
-                        sed -i "s|^$key=.*|$key=$value|" "$config_file"
-                    else
-                        echo "$key=$value" >> "$config_file"
-                    fi
-                done
-            '';
+                    # Loop through settings and update them
+                    for key in "''${!settings[@]}"; do
+                        value="''${settings[$key]}"
+                        if grep -q "^$key=" "$config_file"; then
+                            sed -i "s|^$key=.*|$key=$value|" "$config_file"
+                        else
+                            echo "$key=$value" >> "$config_file"
+                        fi
+                    done
+                '';
         };
     };
 }

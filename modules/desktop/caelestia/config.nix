@@ -59,16 +59,17 @@
                 };
                 bar = {
                     clock.showIcon = false;
-                    entries = map (id: {
-                        inherit id;
-                        enabled = true;
-                    }) [
-                        "workspaces"
-                        "spacer"
-                        "tray"
-                        "clock"
-                        "statusIcons"
-                    ];
+                    entries =
+                        map (id: {
+                            inherit id;
+                            enabled = true;
+                        }) [
+                            "workspaces"
+                            "spacer"
+                            "tray"
+                            "clock"
+                            "statusIcons"
+                        ];
                     statusIcons = let
                         inherit (config.my.caelestia.status) showNetwork showAudio showBluetooth showBattery;
                     in [

@@ -16,19 +16,20 @@
             description = "Override a package's .desktop entry. Fields go to makeDesktopItem; a field may be a function of prev.";
         };
 
-        config.nixpkgs.overlays = lib.mapAttrsToList (
-            _: entry: _: prev: let
-                resolve = v:
-                    if lib.isFunction v
-                    then v prev
-                    else v;
-                fields = lib.mapAttrs (_: resolve) (removeAttrs entry ["package"]);
-            in {
-                ${entry.package} = prev.${entry.package}.overrideAttrs (_: {
-                    desktopItems = [(prev.makeDesktopItem fields)];
-                });
-            }
-        )
-        config.my.desktop-entries;
+        config.nixpkgs.overlays =
+            lib.mapAttrsToList (
+                _: entry: _: prev: let
+                    resolve = v:
+                        if lib.isFunction v
+                        then v prev
+                        else v;
+                    fields = lib.mapAttrs (_: resolve) (removeAttrs entry ["package"]);
+                in {
+                    ${entry.package} = prev.${entry.package}.overrideAttrs (_: {
+                        desktopItems = [(prev.makeDesktopItem fields)];
+                    });
+                }
+            )
+            config.my.desktop-entries;
     };
 }

@@ -30,12 +30,12 @@
                 '';
                 newTabUrl = "https://online.bonjourr.fr";
                 userDefinedLinkHintCss = readFile (pkgs.fetchFromGitHub {
-                    owner = "catppuccin";
-                    repo = "vimium";
-                    rev = "3e81c66636668fabd740927c437ad87b14593528";
-                    sha256 = "sha256-WDBH90+asu5aiQcMVIm3SOoWQLCB30h2LY+umWH62hs=";
-                }
-                + "/themes/catppuccin-vimium-macchiato.css");
+                        owner = "catppuccin";
+                        repo = "vimium";
+                        rev = "3e81c66636668fabd740927c437ad87b14593528";
+                        sha256 = "sha256-WDBH90+asu5aiQcMVIm3SOoWQLCB30h2LY+umWH62hs=";
+                    }
+                    + "/themes/catppuccin-vimium-macchiato.css");
                 exclusionRules = [
                     {
                         passKeys = "f";

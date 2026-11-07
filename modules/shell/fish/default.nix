@@ -21,14 +21,15 @@
         homeManager = {pkgs, ...}: {
             programs.fish = {
                 enable = true;
-                plugins = map (p: {
-                    name = p.pname;
-                    inherit (p) src;
-                }) (with pkgs.fishPlugins; [
-                    autopair
-                    z
-                    fzf
-                ]);
+                plugins =
+                    map (p: {
+                        name = p.pname;
+                        inherit (p) src;
+                    }) (with pkgs.fishPlugins; [
+                        autopair
+                        z
+                        fzf
+                    ]);
             };
             xdg.configFile = {
                 "fish/extraConfig.fish".source = ./config.fish;

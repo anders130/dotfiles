@@ -28,13 +28,14 @@
         };
         config.wayland.windowManager.hyprland.settings = {
             config.animations.enabled = config.my.hyprland.animations.enable;
-            curve = mapAttrsToList mkCurve
-            {
-                wind = [[0.05 0.9] [0.1 1.05]];
-                winIn = [[0.1 1.1] [0.1 1.1]];
-                winOut = [[0.3 (-0.3)] [0 1]];
-                liner = [[1 1] [1 1]];
-            };
+            curve =
+                mapAttrsToList mkCurve
+                {
+                    wind = [[0.05 0.9] [0.1 1.05]];
+                    winIn = [[0.1 1.1] [0.1 1.1]];
+                    winOut = [[0.3 (-0.3)] [0 1]];
+                    liner = [[1 1] [1 1]];
+                };
             animation = [
                 (mkAnim "windows" 6 "wind" "slide")
                 (mkAnim "windowsIn" 6 "winIn" "slide")

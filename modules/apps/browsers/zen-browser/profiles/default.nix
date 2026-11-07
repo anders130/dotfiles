@@ -38,31 +38,32 @@
             });
         };
         config.my.zen.profiles.default = {};
-        config.programs.zen-browser.profiles = mapAttrs (
-            name: p:
-                {
-                    isDefault = name == "default";
-                    extensions.packages = baseExtensions ++ p.extraExtensions;
-                    settings = {
-                        "browser.translations.neverTranslateLanguages" = "de,en";
-                        "signon.showAutoCompleteFooter" = false; # turn off integrated password manager
-                        "widget.use-xdg-desktop-portal.file-picker" = 1;
-                        "browser.tabs.allow_transparent_browser" = true;
+        config.programs.zen-browser.profiles =
+            mapAttrs (
+                name: p:
+                    {
+                        isDefault = name == "default";
+                        extensions.packages = baseExtensions ++ p.extraExtensions;
+                        settings = {
+                            "browser.translations.neverTranslateLanguages" = "de,en";
+                            "signon.showAutoCompleteFooter" = false; # turn off integrated password manager
+                            "widget.use-xdg-desktop-portal.file-picker" = 1;
+                            "browser.tabs.allow_transparent_browser" = true;
 
-                        # stylix
-                        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-                    };
-                    keyboardShortcuts = [
-                        {
-                            # interferes with bitwarden autofill ctrl+shift+l
-                            id = "key_inspector";
-                            disabled = true;
-                        }
-                    ];
-                    keyboardShortcutsVersion = lib.mkDefault 21;
-                }
-                // optionalAttrs (p.id != null) {inherit (p) id;}
-        )
-        config.my.zen.profiles;
+                            # stylix
+                            "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+                        };
+                        keyboardShortcuts = [
+                            {
+                                # interferes with bitwarden autofill ctrl+shift+l
+                                id = "key_inspector";
+                                disabled = true;
+                            }
+                        ];
+                        keyboardShortcutsVersion = lib.mkDefault 21;
+                    }
+                    // optionalAttrs (p.id != null) {inherit (p) id;}
+            )
+            config.my.zen.profiles;
     };
 }
