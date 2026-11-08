@@ -16,6 +16,11 @@
                 then {opacity = default_opacity;}
                 else {opaque = true;}
             );
+        # https://github.com/hyprwm/Hyprland/discussions/15901
+        suppressMaximizeRule = {
+            match.class = ".*";
+            suppress_event = "maximize";
+        };
         mkWindowRule = r: let
             effects =
                 optionalAttrs (r.opacity == "opaque") {opaque = true;}
@@ -33,6 +38,6 @@
             default = true;
             description = "Whether windows get the default semi-transparent/blur look, vs fully opaque.";
         };
-        config.wayland.windowManager.hyprland.settings.window_rule = [catchAllOpacityRule] ++ perAppWindowRules;
+        config.wayland.windowManager.hyprland.settings.window_rule = [catchAllOpacityRule suppressMaximizeRule] ++ perAppWindowRules;
     };
 }
