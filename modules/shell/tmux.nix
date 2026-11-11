@@ -56,6 +56,9 @@ in {
         configAfter =
             #tmux
             ''
+                # tmux 3.8's theme auto-detection is flaky; force ANSI colours instead.
+                set -g theme terminal
+
                 set -g status-position top
                 set -g status-justify left
                 set -g status-style "bg=default,fg=${c.base05}"
@@ -64,6 +67,7 @@ in {
                 set -g status-right-length 100
 
                 # windows: " <index> " block + " <command> " block; current accented
+                set -g window-status-current-style "default" # drop default underline
                 set -g window-status-format "#[fg=${c.base00},bg=${c.base04}] #I #[fg=${c.base05},bg=${c.base01}]#{b:pane_current_command} "
                 set -g window-status-current-format "#[fg=${c.base00},bg=${c.base0E}] #I #[fg=${c.base05},bg=${c.base02}]#{b:pane_current_command} "
 
