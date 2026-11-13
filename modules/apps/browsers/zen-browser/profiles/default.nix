@@ -60,7 +60,6 @@
                                 disabled = true;
                             }
                         ];
-                        keyboardShortcutsVersion = lib.mkDefault 21;
                     }
                     // optionalAttrs (p.id != null) {inherit (p) id;}
             )
