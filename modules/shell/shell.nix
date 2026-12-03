@@ -21,13 +21,17 @@
                 cachix # nix cache manager
                 curl
                 ffmpeg # video downloader
-                fzf # fuzzy finder
                 librespeed-cli # speedtest-cli
                 nmap # network scanner
                 unzip
                 wget
                 zip
             ];
+            # key bindings come from the fish plugin
+            programs.fzf = {
+                enable = true;
+                enableFishIntegration = false;
+            };
         };
     };
 }

@@ -5,7 +5,6 @@
 }: {
     den.hosts.x86_64-linux.jesse-desktop = {
         users.jesse = {};
-        caelestia.showAudio = true;
         hyprland = {
             ttyAutostart = true;
             primaryGpuPci = "0000:03:00.0"; # dGPU
@@ -14,9 +13,8 @@
     den.aspects.jesse-desktop = {
         readme.intro = "This is the configuration of my main computer.";
         includes = with den.aspects; [
-            dots.desktop.provides.caelestia
+            dots.desktop.provides.spectra
             desktop
-            termfilechooser
 
             dev
             work

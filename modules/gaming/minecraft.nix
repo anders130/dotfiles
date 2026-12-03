@@ -1,5 +1,7 @@
-{
+{dots, ...}: {
+    dots.gaming.provides.minecraft.includes = [dots.desktop.provides.live-theming];
     dots.gaming.provides.minecraft.homeManager = {
+        config,
         lib,
         pkgs,
         ...
@@ -8,9 +10,15 @@
             url = "https://github.com/PrismLauncher/Themes/releases/download/2025-03-04_1741083069/Catppuccin-Macchiato-theme.zip";
             sha256 = "sha256-8czrw6IuKh+Q6uUzNN4Gu3AaxaHsW2lHn3Vkt6B2eoo=";
         };
+        live = config.my.desktop.liveTheming;
+        theme =
+            if live.enable && live.themeName != null
+            then live.themeName
+            else "Catppuccin-Macchiato";
     in {
+        my.desktop.liveTheming.apps = ["prism"];
         home = {
-            packages = [pkgs.prismlauncher];
+            packages = [(live.wrap "prism" pkgs.prismlauncher)];
 
             file.".local/share/PrismLauncher/themes/Catppuccin-Macchiato".source = "${catpuccin-theme}/Catppuccin-Macchiato";
             activation.setPrismLauncherTheme =
@@ -25,7 +33,7 @@
 
                     # Define key-value pairs to update
                     declare -A settings=(
-                        ["ApplicationTheme"]="Catppuccin-Macchiato"
+                        ["ApplicationTheme"]="${theme}"
                         ["BackgroundCat"]="teawie"
                         ["IconTheme"]="pe_light"
                     )

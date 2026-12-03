@@ -1,17 +1,10 @@
 {
     den,
-    inputs,
-    config,
+    dots,
     ...
-}: let
-    inherit (config.flake.lib) style;
-in {
-    flake-file.inputs.catppuccin-qutebrowser = {
-        url = "github:catppuccin/qutebrowser";
-        flake = false;
-    };
+}: {
     den.aspects.qutebrowser = {
-        includes = [den.aspects.browser];
+        includes = [den.aspects.browser dots.desktop.provides.live-theming];
         homeManager = {
             config,
             lib,
@@ -30,9 +23,6 @@ in {
                     })
                     // lib.mapAttrs (_: e: quteUrl e.url) cfg.searchEngines;
                 extraConfig = ''
-                    import catppuccin
-                    catppuccin.setup(c, '${style.flavour}', True)
-
                     # hide stuff
                     config.bind('xs', 'config-cycle statusbar.show always never')
                     config.bind('xt', 'config-cycle tabs.show always never')
@@ -48,7 +38,7 @@ in {
                     colors.webpage.darkmode.enabled = true;
                 };
             };
-            xdg.configFile."qutebrowser/catppuccin".source = inputs.catppuccin-qutebrowser;
+            my.desktop.liveTheming.apps = ["qutebrowser"];
             my.desktop.windowRules.qutebrowser = {
                 match = "org.qutebrowser.qutebrowser";
                 opacity = "blur";

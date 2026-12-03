@@ -1,4 +1,5 @@
-{
+{dots, ...}: {
+    den.aspects.btop.includes = [dots.desktop.provides.live-theming];
     den.aspects.btop.homeManager = {
         config,
         lib,
@@ -6,6 +7,7 @@
         ...
     }: {
         options.my.btop.rocmSupport = lib.mkEnableOption "ROCm support for btop";
+        config.my.desktop.liveTheming.apps = ["btop"];
         config.programs.btop = {
             enable = true;
             package = pkgs.btop.override {rocmSupport = config.my.btop.rocmSupport;};

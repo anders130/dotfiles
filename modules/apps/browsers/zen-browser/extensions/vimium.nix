@@ -9,6 +9,7 @@
         inherit (lib) concatStringsSep mapAttrsToList replaceStrings;
         cfg = config.my.browser;
     in {
+        my.desktop.liveTheming.apps = ["vimium"];
         my.programs.zen-browser.extensions.vimium = {
             inherit (pkgs.firefox-addons.vimium.passthru) addonId;
             default.settingsVersion = "2.1.2";

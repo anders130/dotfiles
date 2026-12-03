@@ -7,11 +7,15 @@
 in {
     flake-file.inputs.stylix.url = "github:danth/stylix";
     den.default = {
-        nixos = {pkgs, ...}: {
+        nixos = {
+            lib,
+            pkgs,
+            ...
+        }: {
             imports = [inputs.stylix.nixosModules.stylix];
             stylix = {
-                inherit (style) polarity;
                 enable = true;
+                polarity = lib.mkDefault (style.colors pkgs lib).variant;
                 enableReleaseChecks = false;
                 base16Scheme = "${pkgs.base16-schemes}/share/themes/${style.scheme}.yaml";
                 targets = {

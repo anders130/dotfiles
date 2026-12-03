@@ -1,12 +1,13 @@
 {
     inputs,
     den,
+    dots,
     ...
 }: {
     flake-file.inputs.nixcord.url = "github:kaylorben/nixcord";
 
     den.aspects.discord = {
-        includes = [(den.batteries.insecure ["pnpm-10.29.2"]) den.aspects.desktop-entries];
+        includes = [(den.batteries.insecure ["pnpm-10.29.2"]) den.aspects.desktop-entries dots.desktop.provides.live-theming dots.desktop.provides.accessibility];
         nixos = {pkgs, ...}: {
             my.desktop-entries.vesktop = {
                 package = "vesktop";
@@ -20,40 +21,60 @@
                 categories = ["Network" "InstantMessaging" "Chat"];
             };
         };
-        homeManager = {config, ...}: {
+        homeManager = {
+            config,
+            lib,
+            pkgs,
+            ...
+        }: let
+            flags = lib.optional config.my.desktop.accessibility.enable "--force-renderer-accessibility";
+            static = !config.my.desktop.liveTheming.enable;
+        in {
             imports = [inputs.nixcord.homeModules.nixcord];
-            stylix.targets.nixcord.enable = false;
-            programs.nixcord = {
-                enable = true;
-                config = {
-                    themeLinks = [
-                        "https://catppuccin.github.io/discord/dist/catppuccin-macchiato.theme.css"
-                    ];
-                    plugins = {
-                        fakeNitro.enable = true;
-                        mutualGroupDms.enable = true;
-                        blurNsfw.enable = true;
-                        volumeBooster.enable = true;
-                    };
-                };
-                discord = {
-                    enable = false;
-                    vencord.enable = false;
-                };
-                vesktop = {
+            config = {
+                my.desktop.liveTheming.apps = ["vesktop"];
+                stylix.targets.nixcord.enable = false;
+                programs.nixcord = {
                     enable = true;
-                    settings = {
-                        minimizeToTray = "on";
-                        discordBranch = "stable";
-                        arRPC = "on";
-                        splashColor = "#${config.lib.stylix.colors.base05}";
-                        splashBackground = "#${config.lib.stylix.colors.base00}";
-                        splashTheming = true;
-                        checkUpdates = false;
-                        disableMinSize = true;
-                        tray = true;
-                        hardwareAcceleration = true;
-                        firstLaunch = false;
+                    config = {
+                        plugins = {
+                            fakeNitro.enable = true;
+                            mutualGroupDms.enable = true;
+                            blurNsfw.enable = true;
+                            volumeBooster.enable = true;
+                        };
+                    };
+                    discord = {
+                        enable = false;
+                        vencord.enable = false;
+                    };
+                    vesktop = {
+                        enable = true;
+                        # overrideAttrs, not a wrapper: nixcord calls .override on it
+                        package =
+                            if flags == []
+                            then pkgs.vesktop
+                            else
+                                pkgs.vesktop.overrideAttrs (prev: {
+                                    postFixup =
+                                        (prev.postFixup or "")
+                                        + ''
+                                            wrapProgram $out/bin/vesktop --add-flags ${lib.escapeShellArg (lib.escapeShellArgs flags)}
+                                        '';
+                                });
+                        settings = {
+                            minimizeToTray = "on";
+                            discordBranch = "stable";
+                            arRPC = "on";
+                            splashColor = lib.mkIf static "#${config.lib.stylix.colors.base05}";
+                            splashBackground = lib.mkIf static "#${config.lib.stylix.colors.base00}";
+                            splashTheming = true;
+                            checkUpdates = false;
+                            disableMinSize = true;
+                            tray = true;
+                            hardwareAcceleration = true;
+                            firstLaunch = false;
+                        };
                     };
                 };
             };

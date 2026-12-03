@@ -6,24 +6,29 @@
             inputs',
             pkgs,
             ...
-        }: {
-            my.zen.profiles.work = {
+        }: let
+            profile = "work";
+            # own app id, so it can be told apart from personal Zen
+            app = "zen-${profile}";
+        in {
+            my.zen.profiles.${profile} = {
                 id = 1;
                 extraExtensions = [inputs'.clock-mate.packages.default];
             };
             home.packages = [
-                (pkgs.writeShellScriptBin "zen-work" ''
-                    exec zen-beta -P work "$@"
+                (pkgs.writeShellScriptBin app ''
+                    exec zen-beta --name ${app} -P ${profile} "$@"
                 '')
             ];
             xdg.desktopEntries.zenWork = {
                 name = "Zen Work";
                 genericName = "Web Browser";
-                exec = "zen-work %U";
+                exec = "${app} %U";
                 icon = "zen-browser";
                 terminal = false;
                 categories = ["Application" "Network" "WebBrowser"];
                 mimeType = ["text/html" "text/xml"];
+                settings.StartupWMClass = app;
             };
         };
     };

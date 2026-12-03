@@ -8,11 +8,9 @@
 in {
     flake-file.inputs.project.url = "github:anders130/project";
 
-    flake.wrappers.tmux = {pkgs, ...}: {
-        configAfter = lib.mkAfter ''
-            bind o display-popup -E -w 60% -h 70% -b rounded -S "fg=${(style.colors pkgs lib).withHashtag.base0D}" "project"
-        '';
-    };
+    flake.wrappers.tmux.configAfter = lib.mkAfter ''
+        bind o display-popup -E -w 60% -h 70% -b rounded "project"
+    '';
     den.aspects.project = {
         includes = [den.aspects.tmux];
         homeManager = {

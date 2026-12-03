@@ -28,27 +28,27 @@
 
                     /* urlbar */
                     .urlbar-input-container {
-                      background-color: #${base02-hex} !important;
+                      background-color: var(--spectra-base02, #${base02-hex}) !important;
                       opacity: 0.8 !important;
                     }
 
                     /* active tab text: zen renamed --tab-selected-textcolor to --tab-text-color-selected */
                     .tabbrowser-tab[selected] {
-                      --tab-text-color-selected: #${base05-hex} !important;
+                      --tab-text-color-selected: var(--spectra-base05, #${base05-hex}) !important;
                     }
 
                     /* zen-theme.css outranks a plain :root override of these in unsynced/private windows */
                     :root[zen-unsynced-window='true'],
                     :root[zen-private-window='true'] {
-                      --zen-primary-color: #${base0D-hex} !important;
-                      --toolbox-textcolor: #${base05-hex} !important;
+                      --zen-primary-color: var(--spectra-base0D, #${base0D-hex}) !important;
+                      --toolbox-textcolor: var(--spectra-base05, #${base05-hex}) !important;
                     }
 
                     /* new tab button text + icon fill (excluded from the normal .toolbarbutton-1 rule) */
                     #tabs-newtab-button,
                     #vertical-tabs-newtab-button {
-                      color: #${base05-hex} !important;
-                      --toolbarbutton-icon-fill: #${base05-hex} !important;
+                      color: var(--spectra-base05, #${base05-hex}) !important;
+                      --toolbarbutton-icon-fill: var(--spectra-base05, #${base05-hex}) !important;
                     }
                 '';
         });

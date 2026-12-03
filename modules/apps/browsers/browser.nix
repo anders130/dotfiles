@@ -21,11 +21,22 @@
                 default = "";
                 description = "Shortcut of the engine used for bare queries.";
             };
+            extensions = mkOption {
+                type = types.listOf types.package;
+                default = [];
+                description = "Extra addons for every browser profile.";
+            };
+            themedSites = mkOption {
+                type = types.listOf types.str;
+                default = [];
+                description = "Websites restyled in the desktop's live colours, by their catppuccin/userstyles name (styles/<name>).";
+            };
         };
     };
     den.aspects.browser = {
         includes = [dots.apps.provides.browser];
         homeManager.my.browser = {
+            themedSites = ["proton"];
             defaultSearchEngine = "d";
             searchEngines = {
                 w = {

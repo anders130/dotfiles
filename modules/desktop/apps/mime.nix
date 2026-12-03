@@ -34,6 +34,7 @@
                 "application/pdf" = prog "browser";
                 "x-scheme-handler/http" = prog "browser";
                 "x-scheme-handler/https" = prog "browser";
+                "inode/directory" = prog "fileManager";
                 "image/*" = prog "imageViewer";
                 "video/*" = prog "videoPlayer";
                 "audio/*" = prog "musicPlayer";

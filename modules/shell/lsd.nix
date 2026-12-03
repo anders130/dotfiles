@@ -23,6 +23,13 @@
                 end
             '';
         };
-        homeManager.home.shellAliases.ls = "lsd";
+        homeManager = {
+            home.shellAliases.ls = "lsd";
+            # the fish ls function stays the one in use
+            programs.lsd = {
+                enable = true;
+                enableFishIntegration = false;
+            };
+        };
     };
 }

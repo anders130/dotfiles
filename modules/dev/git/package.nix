@@ -20,8 +20,8 @@
             };
             merge.conflictstyle = "diff3";
             diff.colorMoved = "default";
-            core.pager = lib.getExe pkgs.delta;
-            interactive.diffFilter = "${lib.getExe pkgs.delta} --color-only";
+            core.pager = "${lib.getExe pkgs.delta} --syntax-theme=base16-256";
+            interactive.diffFilter = "${lib.getExe pkgs.delta} --color-only --syntax-theme=base16-256";
             delta = {
                 line-numbers = true;
                 side-by-side = true;

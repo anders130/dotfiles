@@ -1,6 +1,6 @@
 {dots, ...}: {
     den.aspects.theming = {
-        includes = [dots.desktop.provides.hidden-apps];
+        includes = [dots.desktop.provides.hidden-apps dots.desktop.provides.live-theming];
         nixos = {
             stylix.targets.qt.enable = true;
             # hyprland-share-picker (Qt6) crashes if Kvantum loads via qt6ct's platform-theme
@@ -26,10 +26,10 @@
             my.desktop.hiddenApps = ["kvantummanager" "qt5ct" "qt6ct"];
             # kvantumBlueAccent mutates this file in place every activation, so it always
             # differs from the store version; force avoids a backup collision on every switch.
-            xdg.configFile."Kvantum".force = true;
-            home.activation.kvantumBlueAccent = lib.hm.dag.entryAfter ["writeBoundary"] ''
+            xdg.configFile."Kvantum".force = lib.mkIf (!config.my.desktop.liveTheming.enable) true;
+            home.activation.kvantumBlueAccent = lib.mkIf (!config.my.desktop.liveTheming.enable) (lib.hm.dag.entryAfter ["writeBoundary"] ''
                 run sed -i 's/${colors.base0E-hex}/${colors.base0D-hex}/g' ${lib.escapeShellArg kvconfig}
-            '';
+            '');
         };
     };
 }

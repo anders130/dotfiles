@@ -1,6 +1,7 @@
 {
     inputs,
     config,
+    dots,
     ...
 }: let
     inherit (config.flake.lib) style;
@@ -49,10 +50,21 @@ in {
 
         extraConfig = ''
             include ${theme}
+            include ~/.config/kitty/live.conf
         '';
     };
 
-    dots.apps.provides.kitty.homeManager = {self', ...}: {
+    dots.apps.provides.kitty.includes = [dots.desktop.provides.live-theming];
+    dots.apps.provides.kitty.homeManager = {
+        config,
+        lib,
+        self',
+        ...
+    }: let
+        line = config.my.desktop.liveTheming.includeLine "kitty";
+    in {
         home.packages = [self'.packages.kitty];
+        my.desktop.liveTheming.apps = ["kitty"];
+        xdg.configFile."kitty/live.conf" = lib.mkIf (line != null) {text = line;};
     };
 }

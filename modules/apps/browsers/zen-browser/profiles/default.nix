@@ -6,18 +6,20 @@
         ...
     }: let
         inherit (lib) mkOption types mapAttrs optionalAttrs;
-        baseExtensions = with pkgs.firefox-addons; [
-            bitwarden
-            darkreader
-            github-file-icons
-            istilldontcareaboutcookies
-            return-youtube-dislikes
-            stylus
-            ublock-origin
-            video-downloadhelper
-            vimium
-            wappalyzer
-        ];
+        baseExtensions =
+            (with pkgs.firefox-addons; [
+                bitwarden
+                darkreader
+                github-file-icons
+                istilldontcareaboutcookies
+                return-youtube-dislikes
+                stylus
+                ublock-origin
+                video-downloadhelper
+                vimium
+                wappalyzer
+            ])
+            ++ config.my.browser.extensions;
     in {
         options.my.zen.profiles = mkOption {
             description = "Zen profiles to create, keyed by profile name.";

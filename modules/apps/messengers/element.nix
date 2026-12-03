@@ -1,4 +1,5 @@
-{
+{dots, ...}: {
+    den.aspects.element.includes = [dots.desktop.provides.live-theming];
     den.aspects.element.homeManager = {
         config,
         lib,
@@ -46,7 +47,7 @@
         };
 
         customTheme = let
-            isDark = config.stylix.polarity == "dark";
+            isDark = c.variant == "dark";
         in {
             name = "Stylix";
             is_dark = isDark;
@@ -177,5 +178,6 @@
                 setting_defaults.custom_themes = [importedTheme];
             };
         };
+        my.desktop.liveTheming.apps = ["element"];
     };
 }

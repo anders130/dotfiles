@@ -1,6 +1,7 @@
 {
     inputs,
     config,
+    dots,
     ...
 }: let
     inherit (config.flake.lib) style;
@@ -53,7 +54,7 @@ in {
                 bind S command-prompt -p "New Session:" "new-session -s '%%'"
                 bind K confirm-before -p "kill #S? (y/n)" "run-shell 'tmux switch-client -l 2>/dev/null; tmux kill-session -t \"#{session_name}\"'"
             '';
-        configAfter =
+        configAfter = lib.mkMerge [
             #tmux
             ''
                 # tmux 3.8's theme auto-detection is flaky; force ANSI colours instead.
@@ -68,14 +69,14 @@ in {
 
                 # windows: " <index> " block + " <command> " block; current accented
                 set -g window-status-current-style "default" # drop default underline
-                set -g window-status-format "#[fg=${c.base00},bg=${c.base04}] #I #[fg=${c.base05},bg=${c.base01}]#{b:pane_current_command} "
-                set -g window-status-current-format "#[fg=${c.base00},bg=${c.base0E}] #I #[fg=${c.base05},bg=${c.base02}]#{b:pane_current_command} "
+                set -g window-status-format "#[fg=#{@spectra-base00},bg=#{@spectra-base04}] #I #[fg=#{@spectra-base05},bg=#{@spectra-base01}]#{b:pane_current_command} "
+                set -g window-status-current-format "#[fg=#{@spectra-base00},bg=#{@spectra-base0E}] #I #[fg=#{@spectra-base05},bg=#{@spectra-base02}]#{b:pane_current_command} "
 
                 # right: session name; accent turns red while the prefix is held
-                set -g status-right "#[fg=${c.base00},bg=#{?client_prefix,${c.base08},${c.base0B}}] #[fg=${c.base05},bg=${c.base01}] #S "
+                set -g status-right "#[fg=#{@spectra-base00},bg=#{?client_prefix,#{@spectra-base08},#{@spectra-base0B}}] #[fg=#{@spectra-base05},bg=#{@spectra-base01}] #S "
 
                 # selection / copy mode
-                setw -g mode-style "fg=#f5bde6,bg=${c.base02}"
+                setw -g mode-style "fg=#{@spectra-base0F},bg=#{@spectra-base02}"
                 set -g clock-mode-colour "${c.base0D}"
 
                 # messages + command prompt
@@ -85,10 +86,35 @@ in {
                 # pane borders
                 set -g pane-border-style "fg=${c.base02}"
                 set -g pane-active-border-style "fg=${c.base0D}"
-            '';
+                set -g popup-border-style "fg=${c.base0D}"
+
+                # defaults for the formats above; a live theme file sourced later may override them
+                set -g @spectra-base00 "${c.base00}"
+                set -g @spectra-base01 "${c.base01}"
+                set -g @spectra-base02 "${c.base02}"
+                set -g @spectra-base04 "${c.base04}"
+                set -g @spectra-base05 "${c.base05}"
+                set -g @spectra-base08 "${c.base08}"
+                set -g @spectra-base0B "${c.base0B}"
+                set -g @spectra-base0E "${c.base0E}"
+                set -g @spectra-base0F "${c.base0F}"
+            ''
+            # last, so a live theme wins
+            (lib.mkOrder 2000 "source-file -q ~/.config/tmux/live.conf")
+        ];
     };
 
-    den.aspects.tmux.homeManager = {self', ...}: {
+    den.aspects.tmux.includes = [dots.desktop.provides.live-theming];
+    den.aspects.tmux.homeManager = {
+        config,
+        lib,
+        self',
+        ...
+    }: let
+        line = config.my.desktop.liveTheming.includeLine "tmux";
+    in {
         home.packages = [self'.packages.tmux];
+        my.desktop.liveTheming.apps = ["tmux"];
+        xdg.configFile."tmux/live.conf" = lib.mkIf (line != null) {text = line;};
     };
 }

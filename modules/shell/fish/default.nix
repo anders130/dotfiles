@@ -1,6 +1,10 @@
-{den, ...}: {
+{
+    den,
+    dots,
+    ...
+}: {
     den.aspects.fish = {
-        includes = [den.aspects.shell];
+        includes = [den.aspects.shell dots.desktop.provides.live-theming];
         user = {pkgs, ...}: {
             shell = pkgs.fish;
         };
@@ -19,6 +23,7 @@
         };
 
         homeManager = {pkgs, ...}: {
+            my.desktop.liveTheming.apps = ["fish"];
             programs.fish = {
                 enable = true;
                 plugins =

@@ -228,20 +228,50 @@
         "type": "github"
       }
     },
-    "catppuccin-qutebrowser": {
-      "flake": false,
+    "calendar": {
+      "inputs": {
+        "crane": [
+          "spectra",
+          "crane"
+        ],
+        "flake-parts": [
+          "spectra",
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "spectra",
+          "git-hooks"
+        ],
+        "import-tree": [
+          "spectra",
+          "import-tree"
+        ],
+        "kit": [
+          "spectra",
+          "kit"
+        ],
+        "nixpkgs": [
+          "spectra",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "spectra",
+          "treefmt-nix"
+        ]
+      },
       "locked": {
-        "lastModified": 1741931053,
-        "narHash": "sha256-FmxrgpFlp+cMUdCx5HHIiLMGWML23p+pfxTKT/X0UME=",
-        "owner": "catppuccin",
-        "repo": "qutebrowser",
-        "rev": "808adc3d7d5be6fc573d6be6e9c888cb96b5d6e6",
-        "type": "github"
+        "lastModified": 1796334768,
+        "narHash": "sha256-x20p6NSfCr/Sp3GI1QK0vc8PTpAE4rEL+TfINMLvNbQ=",
+        "ref": "refs/tags/v0.3.3",
+        "rev": "8e907f8df819c9e4d322fa5905292a5f6289ff8a",
+        "revCount": 8,
+        "type": "git",
+        "url": "https://github.com/spectra-org/calendar"
       },
       "original": {
-        "owner": "catppuccin",
-        "repo": "qutebrowser",
-        "type": "github"
+        "ref": "refs/tags/v0.3.3",
+        "type": "git",
+        "url": "https://github.com/spectra-org/calendar"
       }
     },
     "caveman": {
@@ -290,6 +320,21 @@
         "owner": "ipetkov",
         "repo": "crane",
         "rev": "47b6b27ed9a3a9181415e4367d0c30ab2a0e0250",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_2": {
+      "locked": {
+        "lastModified": 1794962885,
+        "narHash": "sha256-zrweT2tXbcWiJMACOhOr2eYFJKVa6g59ouRaZ3BS5Do=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "95e62def851e9d650f0eab63cb4f59a3306e20bd",
         "type": "github"
       },
       "original": {
@@ -371,6 +416,52 @@
         "owner": "mightyiam",
         "repo": "files",
         "type": "github"
+      }
+    },
+    "files_2": {
+      "inputs": {
+        "crane": [
+          "spectra",
+          "crane"
+        ],
+        "flake-parts": [
+          "spectra",
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "spectra",
+          "git-hooks"
+        ],
+        "import-tree": [
+          "spectra",
+          "import-tree"
+        ],
+        "kit": [
+          "spectra",
+          "kit"
+        ],
+        "nixpkgs": [
+          "spectra",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "spectra",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796336337,
+        "narHash": "sha256-X6ot440kC47axs8Wym2yUHaG+iI153dKzz2aEIZ8vl8=",
+        "ref": "refs/tags/v0.1.1",
+        "rev": "afa1a9cc3ef3ca20fdf5ce145d86e1288b58b4c2",
+        "revCount": 3,
+        "type": "git",
+        "url": "https://github.com/spectra-org/files"
+      },
+      "original": {
+        "ref": "refs/tags/v0.1.1",
+        "type": "git",
+        "url": "https://github.com/spectra-org/files"
       }
     },
     "firefox-addons": {
@@ -591,6 +682,52 @@
         "ref": "50.1",
         "repo": "gnome-shell",
         "type": "gitlab"
+      }
+    },
+    "home": {
+      "inputs": {
+        "crane": [
+          "spectra",
+          "crane"
+        ],
+        "flake-parts": [
+          "spectra",
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "spectra",
+          "git-hooks"
+        ],
+        "import-tree": [
+          "spectra",
+          "import-tree"
+        ],
+        "kit": [
+          "spectra",
+          "kit"
+        ],
+        "nixpkgs": [
+          "spectra",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "spectra",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796334782,
+        "narHash": "sha256-nfj9xxQBuP8wtE7JM1ZFOt9KgNZPoxSGwePJjFkh0wY=",
+        "ref": "refs/tags/v0.3.3",
+        "rev": "72cf5d9944cbc3a31bd188375732f249a7966d73",
+        "revCount": 9,
+        "type": "git",
+        "url": "https://github.com/spectra-org/home"
+      },
+      "original": {
+        "ref": "refs/tags/v0.3.3",
+        "type": "git",
+        "url": "https://github.com/spectra-org/home"
       }
     },
     "home-manager": {
@@ -1018,6 +1155,48 @@
         "type": "github"
       }
     },
+    "kit": {
+      "inputs": {
+        "crane": [
+          "spectra",
+          "crane"
+        ],
+        "flake-parts": [
+          "spectra",
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "spectra",
+          "git-hooks"
+        ],
+        "import-tree": [
+          "spectra",
+          "import-tree"
+        ],
+        "nixpkgs": [
+          "spectra",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "spectra",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796239624,
+        "narHash": "sha256-Orl3PiTNFPwhKs2mbDB5OBcn42qqK7cz0Q1KbzfyAjE=",
+        "ref": "refs/tags/v0.3.0",
+        "rev": "07c319991b331d5310abb2fbde07c07239b5d0bf",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://github.com/spectra-org/kit"
+      },
+      "original": {
+        "ref": "refs/tags/v0.3.0",
+        "type": "git",
+        "url": "https://github.com/spectra-org/kit"
+      }
+    },
     "laio-cli": {
       "inputs": {
         "base-nixpkgs": "base-nixpkgs",
@@ -1120,6 +1299,52 @@
         "repo": "m3shapes",
         "rev": "32ad9ce328bb77ed349b40a3be10ee9ea610b8ab",
         "type": "github"
+      }
+    },
+    "music": {
+      "inputs": {
+        "crane": [
+          "spectra",
+          "crane"
+        ],
+        "flake-parts": [
+          "spectra",
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "spectra",
+          "git-hooks"
+        ],
+        "import-tree": [
+          "spectra",
+          "import-tree"
+        ],
+        "kit": [
+          "spectra",
+          "kit"
+        ],
+        "nixpkgs": [
+          "spectra",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "spectra",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796334748,
+        "narHash": "sha256-S/9i3xXpHCR2HvnltS/SvAAOzTnsL5Xoc0966ghB2LM=",
+        "ref": "refs/tags/v0.4.3",
+        "rev": "dd04becf6ef97ef8bb0c5fcf80440d7800df3ddd",
+        "revCount": 8,
+        "type": "git",
+        "url": "https://github.com/spectra-org/music"
+      },
+      "original": {
+        "ref": "refs/tags/v0.4.3",
+        "type": "git",
+        "url": "https://github.com/spectra-org/music"
       }
     },
     "nix-darwin": {
@@ -1523,7 +1748,6 @@
         "antigravity": "antigravity",
         "caelestia-cli": "caelestia-cli",
         "caelestia-shell": "caelestia-shell",
-        "catppuccin-qutebrowser": "catppuccin-qutebrowser",
         "caveman": "caveman",
         "clock-mate": "clock-mate",
         "den": "den",
@@ -1554,6 +1778,7 @@
         "project": "project",
         "sops-nix": "sops-nix",
         "spec-kit-extensions": "spec-kit-extensions",
+        "spectra": "spectra",
         "stylix": "stylix",
         "superpowers": "superpowers",
         "systems": "systems_2",
@@ -1673,6 +1898,46 @@
         "type": "github"
       }
     },
+    "spectra": {
+      "inputs": {
+        "calendar": "calendar",
+        "crane": "crane_2",
+        "files": "files_2",
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "git-hooks"
+        ],
+        "home": "home",
+        "import-tree": [
+          "import-tree"
+        ],
+        "kit": "kit",
+        "music": "music",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "theming": "theming",
+        "treefmt-nix": [
+          "treefmt-nix"
+        ],
+        "vault": "vault"
+      },
+      "locked": {
+        "lastModified": 1796338177,
+        "narHash": "sha256-IeHVbc7UEk9mpcAbU1vuxlD1SLuqWxx3jU+17yWc+C0=",
+        "owner": "spectra-org",
+        "repo": "shell",
+        "rev": "6e2a47af3d64d584f76eaac2b8e1b63283842001",
+        "type": "github"
+      },
+      "original": {
+        "owner": "spectra-org",
+        "repo": "shell",
+        "type": "github"
+      }
+    },
     "stable": {
       "locked": {
         "lastModified": 1780180721,
@@ -1770,6 +2035,52 @@
         "owner": "nix-systems",
         "repo": "default-linux",
         "type": "github"
+      }
+    },
+    "theming": {
+      "inputs": {
+        "crane": [
+          "spectra",
+          "crane"
+        ],
+        "flake-parts": [
+          "spectra",
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "spectra",
+          "git-hooks"
+        ],
+        "import-tree": [
+          "spectra",
+          "import-tree"
+        ],
+        "kit": [
+          "spectra",
+          "kit"
+        ],
+        "nixpkgs": [
+          "spectra",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "spectra",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796334796,
+        "narHash": "sha256-X5hUYayUAk4q/6BE7Hz0yT7oecTXdVSCaBV3ISrdwiY=",
+        "ref": "refs/tags/v0.5.4",
+        "rev": "c72c04f9c14eef6d340fd44a97146ad0f44cb761",
+        "revCount": 5,
+        "type": "git",
+        "url": "https://github.com/spectra-org/theming"
+      },
+      "original": {
+        "ref": "refs/tags/v0.5.4",
+        "type": "git",
+        "url": "https://github.com/spectra-org/theming"
       }
     },
     "tinted-kitty": {
@@ -1886,6 +2197,52 @@
         "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
+      }
+    },
+    "vault": {
+      "inputs": {
+        "crane": [
+          "spectra",
+          "crane"
+        ],
+        "flake-parts": [
+          "spectra",
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "spectra",
+          "git-hooks"
+        ],
+        "import-tree": [
+          "spectra",
+          "import-tree"
+        ],
+        "kit": [
+          "spectra",
+          "kit"
+        ],
+        "nixpkgs": [
+          "spectra",
+          "nixpkgs"
+        ],
+        "treefmt-nix": [
+          "spectra",
+          "treefmt-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796335051,
+        "narHash": "sha256-jYNqxAtgFM3engKZv6lEM0KSIALp0qFNk2cSaNtvri4=",
+        "ref": "refs/tags/v0.4.5",
+        "rev": "4a084cfbcad6f34242b2a13fe0f4a4f1cac6f7c1",
+        "revCount": 8,
+        "type": "git",
+        "url": "https://github.com/spectra-org/vault"
+      },
+      "original": {
+        "ref": "refs/tags/v0.4.5",
+        "type": "git",
+        "url": "https://github.com/spectra-org/vault"
       }
     },
     "winapps": {

@@ -21,10 +21,6 @@
             url = "github:caelestia-dots/shell";
             inputs.caelestia-cli.follows = "caelestia-cli";
         };
-        catppuccin-qutebrowser = {
-            url = "github:catppuccin/qutebrowser";
-            flake = false;
-        };
         caveman = {
             url = "github:JuliusBrussee/caveman";
             flake = false;
@@ -146,6 +142,16 @@
         spec-kit-extensions = {
             url = "github:RbBtSn0w/spec-kit-extensions";
             flake = false;
+        };
+        spectra = {
+            url = "github:spectra-org/shell";
+            inputs = {
+                flake-parts.follows = "flake-parts";
+                git-hooks.follows = "git-hooks";
+                import-tree.follows = "import-tree";
+                nixpkgs.follows = "nixpkgs";
+                treefmt-nix.follows = "treefmt-nix";
+            };
         };
         stylix = {
             url = "github:danth/stylix";

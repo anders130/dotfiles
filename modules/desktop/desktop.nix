@@ -49,10 +49,6 @@
                     afterKeyringUnlock = true;
                 }
                 {
-                    command = "bitwarden";
-                    afterKeyringUnlock = true;
-                }
-                {
                     command = "ssh-add-all-keys";
                     isApp = false;
                 }
