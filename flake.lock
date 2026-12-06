@@ -260,16 +260,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796473949,
-        "narHash": "sha256-xHZ31WDn2zJq2WAfG4986AafUzwK9F040HbRU6SRepo=",
-        "ref": "refs/tags/v0.4.0",
-        "rev": "2b2465a9094d02047247345b85abf651ef0de2f1",
-        "revCount": 12,
+        "lastModified": 1796554992,
+        "narHash": "sha256-SOdR1yMHg1Jr5ML/5z0yEOJ6/P91l45MkqzdP5DpwNU=",
+        "ref": "refs/tags/v0.4.1",
+        "rev": "d22a70be3cedc4088c200a2f5065526dc4ccf816",
+        "revCount": 15,
         "type": "git",
         "url": "https://github.com/spectra-org/calendar"
       },
       "original": {
-        "ref": "refs/tags/v0.4.0",
+        "ref": "refs/tags/v0.4.1",
         "type": "git",
         "url": "https://github.com/spectra-org/calendar"
       }
@@ -1925,11 +1925,11 @@
         "vault": "vault"
       },
       "locked": {
-        "lastModified": 1796474611,
-        "narHash": "sha256-6sEOKhJswNnNMVgATcsbhbIBT0Zf4jM2cdwDTF2Tl4U=",
+        "lastModified": 1796555300,
+        "narHash": "sha256-TMzyNSV8ByP/0a8qcKtZSj/VU0t+heGaMWpY+t1dFoA=",
         "owner": "spectra-org",
         "repo": "shell",
-        "rev": "3a0602effa7d857410a70ba6f37c8f815e0031d2",
+        "rev": "4b9ac62cac0ca00eb184a0bb84f398565abde0be",
         "type": "github"
       },
       "original": {
