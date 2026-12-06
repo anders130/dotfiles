@@ -1925,11 +1925,11 @@
         "vault": "vault"
       },
       "locked": {
-        "lastModified": 1796555300,
-        "narHash": "sha256-TMzyNSV8ByP/0a8qcKtZSj/VU0t+heGaMWpY+t1dFoA=",
+        "lastModified": 1796557897,
+        "narHash": "sha256-dHwHoq3azLeBbIWFlNXtZuaVbI+rhzfLcqX7S9QhuU4=",
         "owner": "spectra-org",
         "repo": "shell",
-        "rev": "4b9ac62cac0ca00eb184a0bb84f398565abde0be",
+        "rev": "b782167caa14a5561a9c9616d1969df2eacf39bb",
         "type": "github"
       },
       "original": {

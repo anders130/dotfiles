@@ -33,6 +33,10 @@
                     entries = ["clock" "date" "media" "weather" "calendar" "notifications" "battery" "password"];
                 };
                 monitors.media = "left-of-main";
+                clock.widget = {
+                    enable = true;
+                    monitor = "right-of-main";
+                };
                 compat.caelestia_shortcuts = true;
                 weather.widget = {
                     monitor = "left-of-main";
