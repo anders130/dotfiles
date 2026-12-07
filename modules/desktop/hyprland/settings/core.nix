@@ -13,6 +13,7 @@
                 force_default_wallpaper = 0;
                 disable_hyprland_logo = true;
                 session_lock_xray = true;
+                vrr = 2;
             };
         };
         my.hyprland.execOnce = [
