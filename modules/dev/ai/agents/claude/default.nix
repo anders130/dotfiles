@@ -30,7 +30,10 @@
             config = {
                 my = {
                     ai.agents.claude.personal.dir = ".claude-personal";
-                    programs.claude.settings.includeCoAuthoredBy = false;
+                    programs.claude.settings = {
+                        includeCoAuthoredBy = false;
+                        theme = "auto";
+                    };
                 };
                 home = {
                     shellAliases = mapAttrs' (name: agent:
