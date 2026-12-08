@@ -31,6 +31,7 @@
                 lock = {
                     at_start = true;
                     entries = ["clock" "date" "media" "weather" "calendar" "notifications" "battery" "password"];
+                    privacy.notifications = "full";
                 };
                 monitors.media = "left-of-main";
                 clock.widget = {
