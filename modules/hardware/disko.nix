@@ -6,13 +6,13 @@
     flakeCfg = config;
 in {
     flake-file.inputs.disko.url = "github:nix-community/disko";
-    den.aspects.disko = {
+    den.aspects.disko = {host, ...}: {
         nixos = {config, ...}: {
             imports = [inputs.disko.nixosModules.disko];
             _module.args.diskoInstall = {
                 disks = config.disko.devices.disk;
                 inherit (config.readme) preInstall;
-                inherit (config.networking) hostName;
+                hostName = host.name;
             };
         };
         readme = {

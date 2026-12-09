@@ -9,6 +9,7 @@ Built with [Nix flakes](https://wiki.nixos.org/wiki/Flakes) and the [den](https:
 ## Hosts
 
 - [jesse-desktop](./hosts/jesse-desktop)
+- [thinkpad](./hosts/thinkpad)
 - [workstation](./hosts/workstation)
 - [wsl](./hosts/wsl)
 

@@ -1,0 +1,26 @@
+{den, ...}: {
+    den.aspects.thinkpad = {
+        includes = [den.aspects.lanzaboote];
+        nixos = {
+            lib,
+            pkgs,
+            ...
+        }: {
+            boot = {
+                loader.systemd-boot.enable = lib.mkForce false;
+                lanzaboote = {
+                    enable = true;
+                    pkiBundle = "/etc/secureboot";
+
+                    settings = {
+                        console-mode = "auto";
+                        editor = false;
+                    };
+                };
+                kernelPackages = pkgs.linuxPackages_latest;
+            };
+            # slows down boot time
+            systemd.services.NetworkManager-wait-online.enable = false;
+        };
+    };
+}
