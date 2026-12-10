@@ -34,6 +34,11 @@
             config = {
                 my.desktop.liveTheming.apps = ["vesktop"];
                 stylix.targets.nixcord.enable = false;
+                # vesktop rewrites its settings, so hm backups would pile up and block activation
+                home.file = lib.genAttrs [
+                    "${config.home.homeDirectory}/.config/vesktop/settings.json"
+                    "${config.home.homeDirectory}/.config/vesktop/settings/settings.json"
+                ] (_: {force = true;});
                 programs.nixcord = {
                     enable = true;
                     config = {
