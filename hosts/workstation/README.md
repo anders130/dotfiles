@@ -44,9 +44,10 @@ Set a **BIOS password** and disable **key protection** in the BIOS (usually `F2`
 
 2. **Enable Secure-Boot in the BIOS** — enable **Secure-Boot** and check **clear keys on next boot**, then restart.
 
-3. **Enroll Secure-Boot keys**
+3. **Enroll Secure-Boot keys** (the firmware marks the key variables immutable, so unlock them first)
 
    ```bash
+   sudo chattr -i /sys/firmware/efi/efivars/{KEK,db}-*
    sudo nix run nixpkgs#sbctl enroll-keys -- --microsoft
    ```
 
