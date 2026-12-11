@@ -28,31 +28,36 @@
 
         nixos = {
             config,
+            lib,
             pkgs,
             ...
-        }: {
-            my.desktop.autostart = [
-                {
-                    command = "signal-desktop --start-in-tray";
-                    afterKeyringUnlock = true;
-                }
-                {
-                    delay = 1.0;
-                    command = "noisetorch -i";
-                }
-                {
-                    command = "vesktop --start-minimized";
-                    afterTray = true;
-                }
-                {
+        }: let
+            spectra = config.programs ? spectra;
+        in {
+            my.desktop.autostart =
+                [
+                    {
+                        command = "signal-desktop --start-in-tray";
+                        afterKeyringUnlock = true;
+                    }
+                    {
+                        delay = 1.0;
+                        command = "noisetorch -i";
+                    }
+                    {
+                        command = "vesktop --start-minimized";
+                        afterTray = true;
+                    }
+                    {
+                        command = "ssh-add-all-keys";
+                        isApp = false;
+                    }
+                ]
+                # Spectra syncs Nextcloud itself (programs.spectra.nextcloud).
+                ++ lib.optional (!spectra) {
                     command = "nextcloud --background";
                     afterKeyringUnlock = true;
-                }
-                {
-                    command = "ssh-add-all-keys";
-                    isApp = false;
-                }
-            ];
+                };
             my.nautilus.terminal = "kitty";
 
             environment.systemPackages = [

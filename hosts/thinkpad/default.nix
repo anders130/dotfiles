@@ -19,7 +19,6 @@
             fprint
 
             kdeconnect
-            nextcloud
 
             (den.batteries.tty-autologin "jesse")
         ];
@@ -53,19 +52,21 @@
             };
         };
 
-        homeManager = {config, ...}: {
-            programs.nextcloud = {
+        homeManager = {
+            programs.spectra.nextcloud = {
                 enable = true;
-                instance-url = "https://cloud.gollub.dev";
-                user = "jesse";
-                folder-sync = let
-                    mkFolder = f: {
-                        localPath = "${config.home.homeDirectory}/${f}";
-                        ignoreHiddenFiles = false;
-                    };
-                in {
-                    "/Documents" = mkFolder "Documents";
-                    "/Photos" = mkFolder "Pictures";
+                settings.sync = {
+                    hidden = true;
+                    folders = [
+                        {
+                            local = "~/Documents";
+                            remote = "/Documents";
+                        }
+                        {
+                            local = "~/Pictures";
+                            remote = "/Photos";
+                        }
+                    ];
                 };
             };
             my.hyprland = {
