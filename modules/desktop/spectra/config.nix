@@ -48,6 +48,11 @@
                 };
                 compat.caelestia_shortcuts = true;
                 polkit.enable = true;
+                welcome.extra = lib.optional osConfig.services.tailscale.enable {
+                    name = "Tailscale is up";
+                    check = ["${lib.getExe osConfig.services.tailscale.package}" "status"];
+                    fix = "sudo tailscale up";
+                };
                 weather.widget = {
                     monitor = "left-of-main";
                     follow = "covered";
