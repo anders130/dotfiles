@@ -32,6 +32,7 @@
                 nixpkgs.follows = "nixpkgs";
             };
         };
+        crane.url = "github:ipetkov/crane";
         den.url = "github:denful/den";
         disko = {
             url = "github:nix-community/disko";
@@ -76,6 +77,7 @@
         lanzaboote = {
             url = "github:nix-community/lanzaboote";
             inputs = {
+                crane.follows = "crane";
                 nixpkgs.follows = "nixpkgs";
                 pre-commit.follows = "git-hooks";
             };
@@ -142,8 +144,9 @@
             flake = false;
         };
         spectra = {
-            url = "github:spectra-org/shell";
+            url = "git+https://github.com/spectra-org/shell?ref=master";
             inputs = {
+                crane.follows = "crane";
                 flake-parts.follows = "flake-parts";
                 git-hooks.follows = "git-hooks";
                 import-tree.follows = "import-tree";

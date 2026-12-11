@@ -3,7 +3,7 @@
     inputs,
     ...
 }: {
-    flake-file.inputs.spectra.url = "github:spectra-org/shell";
+    flake-file.inputs.spectra.url = "git+https://github.com/spectra-org/shell?ref=master";
     # not this flake's own `files` input (a different project)
     flake-follows.exclude = ["spectra.files"];
 
