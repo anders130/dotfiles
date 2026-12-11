@@ -10,7 +10,7 @@
                 launcher.hidden = config.my.desktop.hiddenApps;
                 bar = {
                     # chips that come and go first, so they don't shift the rest
-                    entries = ["workspaces" "spacer" "privacy" "modes" "home" "tray:chat" "tray" "clock" "audio"];
+                    entries = ["workspaces" "spacer" "privacy" "modes" "home" "tray:chat" "tray" "audio" "nextcloud" "connect" "clock"];
                     privacy.show = "used";
                     audio = {
                         step = 0.05;
@@ -30,7 +30,7 @@
                 };
                 lock = {
                     at_start = true;
-                    entries = ["clock" "date" "media" "weather" "calendar" "notifications" "battery" "password"];
+                    entries = ["clock" "date" "password" "weather" "battery" "media" "calendar" "notifications"];
                     privacy.notifications = "full";
                 };
                 monitors.media = "left-of-main";
