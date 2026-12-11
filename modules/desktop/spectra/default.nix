@@ -27,7 +27,10 @@
         };
         homeManager = {config, ...}: {
             imports = [inputs.spectra.homeManagerModules.default];
-            programs.spectra.files.enable = true;
+            programs.spectra = {
+                files.enable = true;
+                connect.enable = true;
+            };
             my.desktop = {
                 sharePicker = config.programs.spectra.sharePicker.binary;
                 mime.fileManager = ["spectra-files" "app" "toggle"];
