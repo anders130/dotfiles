@@ -11,6 +11,11 @@
                 '';
             };
             systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
+            # intel_vpu (the NPU) can fail to freeze with EBUSY and abort hibernation
+            powerManagement = {
+                powerDownCommands = "${pkgs.kmod}/bin/modprobe -r intel_vpu || true";
+                resumeCommands = "${pkgs.kmod}/bin/modprobe intel_vpu || true";
+            };
 
             # charge to 100% until the next boot
             environment.systemPackages = [
