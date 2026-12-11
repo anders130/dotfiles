@@ -39,6 +39,7 @@
                     monitor = "right-of-main";
                 };
                 compat.caelestia_shortcuts = true;
+                polkit.enable = true;
                 weather.widget = {
                     monitor = "left-of-main";
                     follow = "covered";
