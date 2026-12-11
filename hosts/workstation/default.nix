@@ -5,13 +5,12 @@
 }: {
     den.hosts.x86_64-linux.workstation = {
         users.jesse = {};
-        caelestia.showNetwork = true;
         hyprland.ttyAutostart = true;
     };
     den.aspects.workstation = {
         readme.intro = "This is the configuration for my work laptop.";
         includes = with den.aspects; [
-            dots.desktop.provides.caelestia
+            dots.desktop.provides.spectra
             desktop
 
             dev
@@ -24,7 +23,6 @@
             kdeconnect
             obs
             virt-manager
-            nextcloud
             dots.desktop.provides.nwg-displays
 
             (den.batteries.tty-autologin "jesse")
@@ -41,6 +39,8 @@
                 };
             };
 
+            programs.spectra.laptop.enable = true;
+
             hardware.bluetooth.enable = true;
 
             services = {
@@ -49,20 +49,21 @@
             };
         };
 
-        homeManager = {config, ...}: {
-            programs.nextcloud = {
+        homeManager = {
+            programs.spectra.nextcloud = {
                 enable = true;
-                instance-url = "https://cloud.gollub.dev";
-                user = "jesse";
-                folder-sync = {
-                    "/" = {
-                        localPath = "${config.home.homeDirectory}/Nextcloud";
-                        ignoreHiddenFiles = false;
-                    };
-                    "/Photos/Wallpapers" = {
-                        localPath = "${config.home.homeDirectory}/Pictures/Wallpapers";
-                        ignoreHiddenFiles = false;
-                    };
+                settings.sync = {
+                    hidden = true;
+                    folders = [
+                        {
+                            local = "~/Nextcloud";
+                            remote = "/";
+                        }
+                        {
+                            local = "~/Pictures/Wallpapers";
+                            remote = "/Photos/Wallpapers";
+                        }
+                    ];
                 };
             };
             my.hyprland = {
