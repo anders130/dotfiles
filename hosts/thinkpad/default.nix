@@ -32,6 +32,8 @@
                 refreshRate = 60;
             };
 
+            programs.spectra.laptop.enable = true;
+
             hardware.bluetooth.enable = true;
 
             services.openssh = {

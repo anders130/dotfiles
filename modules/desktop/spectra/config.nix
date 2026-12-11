@@ -1,5 +1,10 @@
 {
-    dots.desktop.provides.spectra.homeManager = {config, ...}: {
+    dots.desktop.provides.spectra.homeManager = {
+        config,
+        lib,
+        osConfig,
+        ...
+    }: {
         programs.spectra = {
             shell.enable = true;
             shell.settings = {
@@ -10,7 +15,10 @@
                 launcher.hidden = config.my.desktop.hiddenApps;
                 bar = {
                     # chips that come and go first, so they don't shift the rest
-                    entries = ["workspaces" "spacer" "privacy" "modes" "home" "tray:chat" "tray" "audio" "nextcloud" "connect" "clock"];
+                    entries =
+                        ["workspaces" "spacer" "privacy" "modes" "home" "tray:chat" "tray"]
+                        ++ lib.optional osConfig.programs.spectra.laptop.enable "status"
+                        ++ ["audio" "nextcloud" "connect" "clock"];
                     privacy.show = "used";
                     audio = {
                         step = 0.05;
