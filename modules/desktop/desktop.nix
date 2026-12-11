@@ -33,11 +33,16 @@
             ...
         }: let
             spectra = config.programs ? spectra;
+            # With Spectra: start once its sign-ins are done (spectra-signed-in.target).
+            afterSignIn = cmd:
+                if spectra
+                then "spectra after-unlock -- ${cmd}"
+                else cmd;
         in {
             my.desktop.autostart =
                 [
                     {
-                        command = "signal-desktop --start-in-tray";
+                        command = afterSignIn "signal-desktop --start-in-tray";
                         afterKeyringUnlock = true;
                     }
                     {
@@ -45,7 +50,7 @@
                         command = "noisetorch -i";
                     }
                     {
-                        command = "vesktop --start-minimized";
+                        command = afterSignIn "vesktop --start-minimized";
                         afterTray = true;
                     }
                     {
