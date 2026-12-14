@@ -14,12 +14,9 @@
                 };
                 launcher.hidden = config.my.desktop.hiddenApps;
                 bar = {
-                    # chips that come and go first, so they don't shift the rest
-                    entries =
-                        ["workspaces" "spacer" "privacy" "modes" "home" "tray:chat" "tray"]
-                        ++ lib.optional osConfig.programs.spectra.laptop.enable "status"
-                        ++ ["audio" "nextcloud" "connect" "clock"];
+                    entries = ["workspaces" "spacer" "privacy" "modes" "home" "tray:chat" "tray" "status" "audio" "nextcloud" "connect" "clock"];
                     privacy.show = "used";
+                    status.icons = lib.mkIf (!osConfig.programs.spectra.laptop.enable) ["bluetooth" "battery"];
                     audio = {
                         step = 0.05;
                         max = 1.5;
