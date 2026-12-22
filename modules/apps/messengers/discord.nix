@@ -76,6 +76,7 @@
                             splashTheming = true;
                             checkUpdates = false;
                             disableMinSize = true;
+                            nativeTitleBar = true;
                             tray = true;
                             hardwareAcceleration = true;
                             firstLaunch = false;
