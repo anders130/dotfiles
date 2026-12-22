@@ -484,11 +484,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797162852,
-        "narHash": "sha256-1miONrVg/cMV815cu6oadrLkiUjVn8iLOc00utQtO+4=",
+        "lastModified": 1797775873,
+        "narHash": "sha256-7IsbtLNa0g1rUyp4nfJfRxwZRkmVsJS5SQwRL4P2zmQ=",
         "ref": "master",
-        "rev": "c457c7557f8cbb62eb95774491f55d27a755aafb",
-        "revCount": 61,
+        "rev": "a571afaae91a44436175824eec2cdbb8a0e9d708",
+        "revCount": 73,
         "type": "git",
         "url": "https://github.com/spectra-org/files"
       },
@@ -2023,11 +2023,11 @@
         "vault": "vault"
       },
       "locked": {
-        "lastModified": 1797288279,
-        "narHash": "sha256-+JQCsPGgDfKJOewdviV1bDX3YNkcOiQvcExb7r8I52E=",
+        "lastModified": 1797859376,
+        "narHash": "sha256-pg0q7U9odDHakRjoeO/bir//jE4hGwpGPyzhuitAZlw=",
         "ref": "master",
-        "rev": "1eb20cac7ac4ab4eb531a71d297eec3d758d6ec1",
-        "revCount": 373,
+        "rev": "f5bd27163993378ecbc2b0d92f2af0a847a29211",
+        "revCount": 388,
         "type": "git",
         "url": "https://github.com/spectra-org/shell"
       },
