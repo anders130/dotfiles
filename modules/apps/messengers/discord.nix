@@ -49,10 +49,7 @@
                             volumeBooster.enable = true;
                         };
                     };
-                    discord = {
-                        enable = false;
-                        vencord.enable = false;
-                    };
+                    discord.enable = false;
                     vesktop = {
                         enable = true;
                         # overrideAttrs, not a wrapper: nixcord calls .override on it

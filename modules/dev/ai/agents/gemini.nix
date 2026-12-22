@@ -29,11 +29,12 @@
             home = {
                 packages = [gemini-cli];
                 shellAliases.ask = "gemini";
-                file = mapAttrs' (name: agent:
-                    nameValuePair "${agent.dir}/settings.json" {
-                        text = builtins.toJSON {mcpServers = mcpFor name;};
-                    })
-                withMcp;
+                file =
+                    mapAttrs' (name: agent:
+                        nameValuePair "${agent.dir}/settings.json" {
+                            text = builtins.toJSON {mcpServers = mcpFor name;};
+                        })
+                    withMcp;
             };
             my.ai.agents.gemini.default.dir = ".gemini";
         };
