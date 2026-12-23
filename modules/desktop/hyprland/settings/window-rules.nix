@@ -38,6 +38,12 @@
             default = true;
             description = "Whether windows get the default semi-transparent/blur look, vs fully opaque.";
         };
-        config.wayland.windowManager.hyprland.settings.window_rule = [catchAllOpacityRule suppressMaximizeRule] ++ perAppWindowRules;
+        config = {
+            wayland.windowManager.hyprland.settings.window_rule = [catchAllOpacityRule suppressMaximizeRule] ++ perAppWindowRules;
+            # gtk 4.24 announces an empty ext-background-effect blur region, which makes hyprland skip blur
+            stylix.targets.gtk.extraCss = lib.mkIf config.my.hyprland.transparency.enable ''
+                window { backdrop-filter: blur(${toString config.wayland.windowManager.hyprland.settings.config.decoration.blur.size}px); }
+            '';
+        };
     };
 }
