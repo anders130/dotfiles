@@ -154,6 +154,19 @@
                 treefmt-nix.follows = "treefmt-nix";
             };
         };
+        spectra-mail = {
+            url = "github:spectra-org/mail";
+            inputs = {
+                contacts.inputs.kit.follows = "spectra/kit";
+                crane.follows = "crane";
+                flake-parts.follows = "flake-parts";
+                git-hooks.follows = "git-hooks";
+                import-tree.follows = "import-tree";
+                kit.follows = "spectra/kit";
+                nixpkgs.follows = "nixpkgs";
+                treefmt-nix.follows = "treefmt-nix";
+            };
+        };
         stylix = {
             url = "github:danth/stylix";
             inputs = {
