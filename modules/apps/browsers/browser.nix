@@ -36,7 +36,7 @@
     den.aspects.browser = {
         includes = [dots.apps.provides.browser];
         homeManager.my.browser = {
-            themedSites = ["proton"];
+            themedSites = ["proton" "nixos-search"];
             defaultSearchEngine = "d";
             searchEngines = {
                 w = {

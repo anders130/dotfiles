@@ -29,15 +29,20 @@
                 videoPlayer = mkProg ["clapper"];
                 musicPlayer = mkProg ["decibels"];
             };
-            config.xdg.mimeApps.enable = true;
-            config.xdg.mimeApps.defaultApplications = {
-                "application/pdf" = prog "browser";
-                "x-scheme-handler/http" = prog "browser";
-                "x-scheme-handler/https" = prog "browser";
-                "inode/directory" = prog "fileManager";
-                "image/*" = prog "imageViewer";
-                "video/*" = prog "videoPlayer";
-                "audio/*" = prog "musicPlayer";
+            config.xdg.mimeApps = {
+                enable = true;
+                defaultApplications = {
+                    "application/pdf" = prog "browser";
+                    "x-scheme-handler/http" = prog "browser";
+                    "x-scheme-handler/https" = prog "browser";
+                    "inode/directory" = prog "fileManager";
+                    "image/*" = prog "imageViewer";
+                    "video/*" = prog "videoPlayer";
+                    "audio/*" = prog "musicPlayer";
+                };
+                associations.added = {
+                    "application/pdf" = prog "browser";
+                };
             };
         };
     };
