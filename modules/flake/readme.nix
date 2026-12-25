@@ -101,7 +101,6 @@ in {
 
                     - [./hosts](./hosts): Host configurations.
                     - [./modules](./modules): Modules shared between hosts.
-                    - [./templates](./templates): Templates for flake-based projects.
                 '';
             };
 

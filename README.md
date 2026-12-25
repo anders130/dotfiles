@@ -4,7 +4,6 @@ Built with [Nix flakes](https://wiki.nixos.org/wiki/Flakes) and the [den](https:
 
 - [./hosts](./hosts): Host configurations.
 - [./modules](./modules): Modules shared between hosts.
-- [./templates](./templates): Templates for flake-based projects.
 
 ## Hosts
 
