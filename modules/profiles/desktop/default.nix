@@ -39,7 +39,6 @@
                 }
             ];
         };
-        # each host lists its own folders
         homeManager.programs.spectra.nextcloud = {
             enable = true;
             settings.sync.hidden = true;

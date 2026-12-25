@@ -9,7 +9,6 @@
                 upower.enable = true;
             };
         };
-        # battery over looks
         homeManager.my.hyprland = {
             animations.enable = false;
             transparency.enable = false;

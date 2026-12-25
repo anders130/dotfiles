@@ -22,9 +22,7 @@
                 vault.passkeys.enable = true;
                 files.portal.enable = true;
             };
-            # Files' drives, phones (MTP) and servers go through GVfs
             services.gvfs.enable = true;
-            # Connect talks to kdeconnectd, which needs these open
             networking.firewall = rec {
                 allowedTCPPortRanges = [
                     {
@@ -45,7 +43,6 @@
                 files.enable = true;
                 connect.enable = true;
             };
-            # Connect is the ui; kdeconnectd is its backend
             services.kdeconnect = {
                 enable = true;
                 package = pkgs.kdePackages.kdeconnect-kde;

@@ -10,7 +10,6 @@
             config.home-manager.users
             |> mapAttrsToList (_: u: u.home.keyboard.layout)
             |> filter (l: l != null && l != "");
-        # "us" first: the console and display manager default
         allLayouts = unique (["us"] ++ userLayouts);
     in {
         services.xserver.xkb.layout = concatStringsSep "," allLayouts;
