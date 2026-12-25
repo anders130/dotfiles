@@ -1,5 +1,5 @@
 {
-    den.aspects.fprint = {
+    den.aspects.fingerprint = {
         nixos.services.fprintd.enable = true;
 
         readme.sections = [

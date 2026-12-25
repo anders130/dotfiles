@@ -6,6 +6,8 @@
             atuin
             yazi
             fun
+            bat
+            lsd
         ];
         nixos = {pkgs, ...}: {
             environment.systemPackages = with pkgs; [

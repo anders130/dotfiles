@@ -14,7 +14,7 @@
 
             dev
 
-            fprint
+            fingerprint
 
             (den.batteries.tty-autologin "jesse")
         ];

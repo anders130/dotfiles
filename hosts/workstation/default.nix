@@ -15,7 +15,7 @@
 
             amdgpu
             displaylink
-            fprint
+            fingerprint
 
             obs
             virt-manager

@@ -1,5 +1,5 @@
 {
-    den.aspects.shell.homeManager = {
+    den.aspects.bat.homeManager = {
         programs.bat.enable = true;
         home.shellAliases.cat = "bat";
         # render man pages with bat

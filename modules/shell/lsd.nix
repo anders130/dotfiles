@@ -1,5 +1,5 @@
 {
-    den.aspects.shell = {
+    den.aspects.lsd = {
         nixos = {
             config,
             lib,
