@@ -8,18 +8,13 @@
         nix-lib.url = "github:anders130/nix-lib";
     };
 
-    perSystem = {
-        config,
-        lib,
-        pkgs,
-        ...
-    }: {
+    perSystem = {pkgs, ...}: {
         pre-commit.settings.hooks.write-flake = {
             enable = true;
             name = "write-flake";
             entry = "${pkgs.writeShellScript "write-flake-hook" ''
                 command -v nix > /dev/null 2>&1 || exit 0
-                exec ${lib.getExe config.packages.write-flake} "$@"
+                exec nix run .#write-flake -- "$@"
             ''}";
             always_run = true;
             pass_filenames = false;

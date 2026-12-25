@@ -21,7 +21,10 @@
         pre-commit.settings.hooks.write-files = {
             enable = true;
             name = "write-files";
-            entry = lib.getExe config.packages.write-files;
+            entry = "${pkgs.writeShellScript "write-files-hook" ''
+                command -v nix > /dev/null 2>&1 || exit 0
+                exec nix run .#write-files -- "$@"
+            ''}";
             always_run = true;
             pass_filenames = false;
         };
