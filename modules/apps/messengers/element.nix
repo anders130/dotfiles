@@ -1,5 +1,5 @@
-{dots, ...}: {
-    den.aspects.element.includes = [dots.desktop.provides.live-theming];
+{den, ...}: {
+    den.aspects.element.includes = [den.aspects.live-theming];
     den.aspects.element.homeManager = {
         config,
         lib,

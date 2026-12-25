@@ -1,7 +1,7 @@
 {
     inputs,
     config,
-    dots,
+    den,
     ...
 }: let
     inherit (config.flake.lib) style;
@@ -104,7 +104,7 @@ in {
         ];
     };
 
-    den.aspects.tmux.includes = [dots.desktop.provides.live-theming];
+    den.aspects.tmux.includes = [den.aspects.live-theming];
     den.aspects.tmux.homeManager = {
         config,
         lib,

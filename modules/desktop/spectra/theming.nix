@@ -1,7 +1,7 @@
 {config, ...}: let
     inherit (config.flake.lib) style;
 in {
-    dots.desktop.provides.spectra = {
+    den.aspects.spectra = {
         nixos = {
             programs.spectra.theming.portal.enable = true;
             programs.dconf.enable = true;

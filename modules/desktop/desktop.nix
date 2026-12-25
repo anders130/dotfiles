@@ -1,11 +1,7 @@
-{
-    den,
-    dots,
-    ...
-}: {
+{den, ...}: {
     den.aspects.desktop = {
         includes =
-            (with dots.desktop.provides; [
+            (with den.aspects; [
                 mime
                 autostart
                 monitors

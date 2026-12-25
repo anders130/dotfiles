@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.hyprland.homeManager = {config, ...}: let
+    den.aspects.hyprland.homeManager = {config, ...}: let
         inherit (config.lib.hyprland) hl;
     in {
         my.hyprland.binds = {

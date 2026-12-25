@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.spectra.homeManager = {config, ...}: let
+    den.aspects.spectra.homeManager = {config, ...}: let
         inherit (config.lib.hyprland) hl;
         global = name: hl.global "spectra:${name}";
         spectra = args: hl.exec_cmd "spectra ${args}";

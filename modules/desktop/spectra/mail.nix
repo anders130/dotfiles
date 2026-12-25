@@ -5,7 +5,7 @@
         contacts.inputs.kit.follows = "spectra/kit";
     };
 
-    dots.desktop.provides.spectra.homeManager = {
+    den.aspects.spectra.homeManager = {
         imports = [inputs.spectra-mail.homeManagerModules.default];
         programs.spectra.mail = {
             enable = true;

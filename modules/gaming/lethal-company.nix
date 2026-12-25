@@ -1,5 +1,5 @@
 {
-    dots.gaming.provides.lethal-company.homeManager = {pkgs, ...}: {
+    den.aspects.lethal-company.homeManager = {pkgs, ...}: {
         home.packages = [
             pkgs.r2modman
             (pkgs.writeShellApplication {

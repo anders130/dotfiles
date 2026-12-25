@@ -2,8 +2,8 @@
     den.aspects.work = {
         includes = with den.aspects; [
             zen-work
-            ai.provides.agents.claude
-            ai.provides.agents.github-copilot
+            ai.agents.claude
+            ai.agents.github-copilot
             git
             teams
         ];

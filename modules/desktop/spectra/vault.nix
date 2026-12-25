@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.spectra = {
+    den.aspects.spectra = {
         nixos.programs.spectra.vault.autofill = {
             enable = true;
             qt = true;

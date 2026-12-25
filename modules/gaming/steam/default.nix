@@ -1,6 +1,6 @@
-{dots, ...}: {
-    dots.gaming.provides.steam = {
-        includes = [dots.desktop.provides.game-overlay];
+{den, ...}: {
+    den.aspects.steam = {
+        includes = [den.aspects.game-overlay];
         nixos = {
             config,
             lib,

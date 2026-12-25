@@ -1,5 +1,5 @@
 {
-    den.aspects.ai.provides.agents.claude.homeManager = {
+    den.aspects.ai.agents.claude.homeManager = {
         config,
         pkgs,
         lib,

@@ -1,5 +1,5 @@
 {
-    dots.gaming.provides.lsfg-vk.homeManager = {pkgs, ...}: {
+    den.aspects.lsfg-vk.homeManager = {pkgs, ...}: {
         home.packages = with pkgs; [
             lsfg-vk
             lsfg-vk-ui

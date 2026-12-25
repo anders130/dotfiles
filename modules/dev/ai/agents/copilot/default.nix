@@ -1,5 +1,5 @@
 {den, ...}: {
-    den.aspects.ai.provides.agents.github-copilot = {
+    den.aspects.ai.agents.github-copilot = {
         includes = [den.aspects.ai];
         homeManager = {
             config,

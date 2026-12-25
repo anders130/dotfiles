@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.monitors = {
+    den.aspects.monitors = {
         nixos = {
             config,
             lib,

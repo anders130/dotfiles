@@ -1,5 +1,5 @@
 {
-    dots.apps.provides.loupe.homeManager = {pkgs, ...}: {
+    den.aspects.loupe.homeManager = {pkgs, ...}: {
         home.packages = [pkgs.loupe];
     };
 }

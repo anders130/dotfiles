@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.spectra.homeManager = {
+    den.aspects.spectra.homeManager = {
         # extraConfig is rendered after the hl.monitor rules (extraLuaFiles requires come before them),
         # so the layout saved by spectra's display settings wins
         wayland.windowManager.hyprland.extraConfig = ''

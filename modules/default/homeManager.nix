@@ -1,10 +1,6 @@
-{
-    den,
-    dots,
-    ...
-}: {
+{den, ...}: {
     flake-file.inputs.home-manager.url = "github:nix-community/home-manager";
-    dots.home-manager = {
+    den.aspects.home-manager = {
         nixos.home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
@@ -21,7 +17,7 @@
     den = {
         schema.user.classes = ["homeManager"];
         default.includes = [
-            dots.home-manager
+            den.aspects.home-manager
             den.batteries.host-aspects
         ];
     };

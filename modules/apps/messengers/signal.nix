@@ -1,5 +1,5 @@
-{dots, ...}: {
-    den.aspects.signal.includes = [dots.desktop.provides.live-theming];
+{den, ...}: {
+    den.aspects.signal.includes = [den.aspects.live-theming];
     den.aspects.signal.homeManager = {
         config,
         pkgs,

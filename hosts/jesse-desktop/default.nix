@@ -1,8 +1,4 @@
-{
-    den,
-    dots,
-    ...
-}: {
+{den, ...}: {
     den.hosts.x86_64-linux.jesse-desktop = {
         users.jesse = {};
         hyprland = {
@@ -13,12 +9,12 @@
     den.aspects.jesse-desktop = {
         readme.intro = "This is the configuration of my main computer.";
         includes = with den.aspects; [
-            dots.desktop.provides.spectra
+            den.aspects.spectra
             desktop
 
             dev
             work
-            dots.gaming
+            den.aspects.gaming
             bottles
 
             winapps

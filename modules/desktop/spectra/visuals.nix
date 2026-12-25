@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.spectra.homeManager = {
+    den.aspects.spectra.homeManager = {
         wayland.windowManager.hyprland.settings.config = {
             general = {
                 gaps_in = 5;

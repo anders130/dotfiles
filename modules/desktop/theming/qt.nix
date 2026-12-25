@@ -1,6 +1,6 @@
-{dots, ...}: {
+{den, ...}: {
     den.aspects.theming = {
-        includes = [dots.desktop.provides.hidden-apps dots.desktop.provides.live-theming];
+        includes = [den.aspects.hidden-apps den.aspects.live-theming];
         nixos = {
             stylix.targets.qt.enable = true;
             # hyprland-share-picker (Qt6) crashes if Kvantum loads via qt6ct's platform-theme

@@ -1,5 +1,5 @@
 {den, ...}: {
-    den.aspects.ai.includes = with den.aspects.ai.provides; [
+    den.aspects.ai.includes = with den.aspects.ai; [
         skills.caveman
         skills.superpowers
         skills.antigravity

@@ -1,8 +1,4 @@
-{
-    den,
-    dots,
-    ...
-}: {
+{den, ...}: {
     den.hosts.x86_64-linux.thinkpad = {
         hostName = "jesse-thinkpad";
         users.jesse = {};
@@ -12,7 +8,7 @@
     den.aspects.thinkpad = {
         readme.intro = "This is the configuration of my personal laptop, a Lenovo ThinkPad E14 Gen 7 (Intel).";
         includes = with den.aspects; [
-            dots.desktop.provides.spectra
+            den.aspects.spectra
             desktop
 
             dev

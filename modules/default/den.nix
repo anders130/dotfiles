@@ -1,8 +1,4 @@
-{
-    den,
-    dots,
-    ...
-}: {
+{den, ...}: {
     den.default.includes =
         (with den.aspects; [
             den.batteries.define-user
@@ -16,5 +12,5 @@
             nix-index
             btop
         ])
-        ++ [dots.shell.provides.nvix];
+        ++ [den.aspects.nvix];
 }

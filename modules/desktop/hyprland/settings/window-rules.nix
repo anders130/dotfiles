@@ -1,6 +1,6 @@
-{dots, ...}: {
-    dots.desktop.provides.hyprland.includes = [dots.desktop.provides.window-rules];
-    dots.desktop.provides.hyprland.homeManager = {
+{den, ...}: {
+    den.aspects.hyprland.includes = [den.aspects.window-rules];
+    den.aspects.hyprland.homeManager = {
         config,
         lib,
         ...

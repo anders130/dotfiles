@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.window-rules.homeManager = {lib, ...}: let
+    den.aspects.window-rules.homeManager = {lib, ...}: let
         inherit (lib) mkEnableOption mkOption types;
     in {
         options.my.desktop.windowRules = mkOption {

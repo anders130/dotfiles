@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.spectra.homeManager = let
+    den.aspects.spectra.homeManager = let
         mkLayerRule = namespace: effects: {match.namespace = namespace;} // effects;
         mkWindowRule = match: effects: {inherit match;} // effects;
     in {

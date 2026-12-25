@@ -1,7 +1,7 @@
 {
     inputs,
     config,
-    dots,
+    den,
     ...
 }: let
     inherit (config.flake.lib) style;
@@ -54,8 +54,8 @@ in {
         '';
     };
 
-    dots.apps.provides.kitty.includes = [dots.desktop.provides.live-theming];
-    dots.apps.provides.kitty.homeManager = {
+    den.aspects.kitty.includes = [den.aspects.live-theming];
+    den.aspects.kitty.homeManager = {
         config,
         lib,
         self',

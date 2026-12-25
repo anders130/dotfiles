@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.live-theming.homeManager = {lib, ...}: let
+    den.aspects.live-theming.homeManager = {lib, ...}: let
         inherit (lib) mkEnableOption mkOption types;
     in {
         options.my.desktop.liveTheming = {

@@ -1,6 +1,6 @@
-{dots, ...}: {
+{den, ...}: {
     den.aspects.desktop = {
-        includes = [dots.desktop.provides.live-theming];
+        includes = [den.aspects.live-theming];
         nixos = {pkgs, ...}: {
             services.xserver.excludePackages = [pkgs.xterm];
             programs.noisetorch.enable = true;

@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.hyprland.homeManager = let
+    den.aspects.hyprland.homeManager = let
         mkDsp = ns: let
             call = fn: arg: {inherit ns fn arg;};
             call0 = fn: {inherit ns fn;};

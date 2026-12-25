@@ -2,7 +2,7 @@
     flake-file.inputs.hyprsplit.url = "github:shezdy/hyprsplit";
     flake-follows.exclude = ["hyprsplit.nixpkgs"];
 
-    dots.desktop.provides.hyprland.homeManager = {
+    den.aspects.hyprland.homeManager = {
         config,
         inputs',
         lib,

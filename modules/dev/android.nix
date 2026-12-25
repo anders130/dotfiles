@@ -1,6 +1,6 @@
-{dots, ...}: {
+{den, ...}: {
     den.aspects.android = {
-        includes = [dots.desktop.provides.window-rules];
+        includes = [den.aspects.window-rules];
         nixos = {config, ...}: {
             users.groups.kvm.members = config.users.normalUsers;
         };

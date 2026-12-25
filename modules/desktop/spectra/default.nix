@@ -1,5 +1,5 @@
 {
-    dots,
+    den,
     inputs,
     ...
 }: {
@@ -7,13 +7,13 @@
     # not this flake's own `files` input (a different project)
     flake-follows.exclude = ["spectra.files"];
 
-    dots.desktop.provides.spectra = {
-        includes = with dots; [
-            desktop.provides.hyprland
-            desktop.provides.live-theming
-            desktop.provides.accessibility
-            desktop.provides.mime
-            apps.provides.browser
+    den.aspects.spectra = {
+        includes = with den.aspects; [
+            hyprland
+            live-theming
+            accessibility
+            mime
+            browser
         ];
         nixos = {config, ...}: {
             imports = [inputs.spectra.nixosModules.default];

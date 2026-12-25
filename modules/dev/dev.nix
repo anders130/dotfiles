@@ -1,9 +1,9 @@
 {den, ...}: {
     den.aspects.dev = {
         includes = with den.aspects; [
-            ai.provides.agents.claude
-            ai.provides.agents.gemini
-            ai.provides.tools.spec-kit
+            ai.agents.claude
+            ai.agents.gemini
+            ai.tools.spec-kit
             android
             direnv
             git

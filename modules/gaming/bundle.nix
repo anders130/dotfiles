@@ -1,12 +1,12 @@
-{dots, ...}: {
-    dots.gaming = {
-        includes = with dots; [
-            gaming.provides.steam
-            gaming.provides.minecraft
-            gaming.provides.hytale
-            gaming.provides.lethal-company
-            gaming.provides.lsfg-vk
-            desktop.provides.game-overlay
+{den, ...}: {
+    den.aspects.gaming = {
+        includes = with den.aspects; [
+            steam
+            minecraft
+            hytale
+            lethal-company
+            lsfg-vk
+            game-overlay
         ];
         homeManager = {pkgs, ...}: {
             home.packages = with pkgs; [

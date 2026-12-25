@@ -1,5 +1,5 @@
-{dots, ...}: {
-    dots.keyboard.nixos = {
+{den, ...}: {
+    den.aspects.keyboard.nixos = {
         config,
         lib,
         ...
@@ -16,5 +16,5 @@
         services.xserver.xkb.layout = concatStringsSep "," allLayouts;
         console.keyMap = head allLayouts;
     };
-    den.default.includes = [dots.keyboard];
+    den.default.includes = [den.aspects.keyboard];
 }

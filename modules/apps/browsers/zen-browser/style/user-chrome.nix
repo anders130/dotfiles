@@ -1,5 +1,5 @@
 {
-    dots.apps.provides.zen-browser.homeManager = {
+    den.aspects.zen-browser.homeManager = {
         config,
         lib,
         ...

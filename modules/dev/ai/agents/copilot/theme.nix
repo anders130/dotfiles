@@ -1,5 +1,5 @@
 {
-    den.aspects.ai.provides.agents.github-copilot.homeManager = {
+    den.aspects.ai.agents.github-copilot.homeManager = {
         config,
         lib,
         pkgs,

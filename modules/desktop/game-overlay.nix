@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.game-overlay = {
+    den.aspects.game-overlay = {
         nixos = {lib, ...}: {
             options.my.desktop.gameOverlay.mangohudConfig = lib.mkOption {
                 type = lib.types.nullOr lib.types.str;

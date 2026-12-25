@@ -1,6 +1,6 @@
-{dots, ...}: {
+{den, ...}: {
     den.aspects.atuin = {
-        includes = [dots.desktop.provides.live-theming];
+        includes = [den.aspects.live-theming];
         homeManager = {
             config,
             lib,

@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.hidden-apps.homeManager = {lib, ...}: {
+    den.aspects.hidden-apps.homeManager = {lib, ...}: {
         options.my.desktop.hiddenApps = lib.mkOption {
             type = lib.types.listOf lib.types.str;
             default = [];

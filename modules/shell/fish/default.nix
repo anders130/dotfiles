@@ -1,10 +1,6 @@
-{
-    den,
-    dots,
-    ...
-}: {
+{den, ...}: {
     den.aspects.fish = {
-        includes = [den.aspects.shell dots.desktop.provides.live-theming];
+        includes = [den.aspects.shell den.aspects.live-theming];
         user = {pkgs, ...}: {
             shell = pkgs.fish;
         };

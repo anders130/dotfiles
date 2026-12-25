@@ -1,6 +1,6 @@
 {den, ...}: {
-    den.aspects.ai.provides.agents.claude = {
-        includes = [den.aspects.ai.provides.skills.caveman];
+    den.aspects.ai.agents.claude = {
+        includes = [den.aspects.ai.skills.caveman];
         homeManager.my.programs.claude.settings.hooks = {
             SessionStart = [
                 {

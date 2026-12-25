@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.hyprland.nixos = {
+    den.aspects.hyprland.nixos = {
         config,
         pkgs,
         lib,

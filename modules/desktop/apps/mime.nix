@@ -1,6 +1,6 @@
-{dots, ...}: {
-    dots.desktop.provides.mime = {
-        includes = with dots.apps.provides; [
+{den, ...}: {
+    den.aspects.mime = {
+        includes = with den.aspects; [
             clapper
             decibels
             loupe

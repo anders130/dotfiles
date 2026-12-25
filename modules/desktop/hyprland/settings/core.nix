@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.hyprland.homeManager = {config, ...}: {
+    den.aspects.hyprland.homeManager = {config, ...}: {
         wayland.windowManager.hyprland.settings.config = {
             general = {
                 layout = "dwindle";

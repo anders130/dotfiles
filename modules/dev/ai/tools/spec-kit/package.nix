@@ -49,8 +49,8 @@ in {
         packages.spec-kit-patched = mkPatched inputs'.llm-agents.packages.spec-kit;
     };
 
-    den.aspects.ai.provides.tools.spec-kit = {
-        includes = [den.aspects.ai.provides.skills.spec-kit];
+    den.aspects.ai.tools.spec-kit = {
+        includes = [den.aspects.ai.skills.spec-kit];
         homeManager = {self', ...}: {
             home.packages = [self'.packages.spec-kit-patched];
         };

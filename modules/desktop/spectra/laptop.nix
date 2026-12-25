@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.spectra.homeManager = {
+    den.aspects.spectra.homeManager = {
         config,
         lib,
         osConfig,

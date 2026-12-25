@@ -1,5 +1,5 @@
 {
-    dots,
+    den,
     inputs,
     ...
 }: {
@@ -8,11 +8,11 @@
         firefox-addons.url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
     };
 
-    dots.apps.provides.zen-browser = {
-        includes = with dots; [
-            apps.provides.browser
-            desktop.provides.window-rules
-            desktop.provides.live-theming
+    den.aspects.zen-browser = {
+        includes = with den.aspects; [
+            browser
+            window-rules
+            live-theming
         ];
         nixos.nixpkgs.overlays = [inputs.firefox-addons.outputs.overlays.default];
         homeManager = {

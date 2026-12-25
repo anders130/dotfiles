@@ -2,7 +2,7 @@
     den.schema.host = {lib, ...}: {
         options.hyprland.ttyAutostart = lib.mkEnableOption "launch hyprland on tty login";
     };
-    dots.desktop.provides.hyprland = {host, ...}: {
+    den.aspects.hyprland = {host, ...}: {
         nixos = {lib, ...}: let
             waitDevice =
                 if (host.hyprland.primaryGpuPci or "") != ""

@@ -1,5 +1,5 @@
 {den, ...}: {
-    den.aspects.ai.provides.agents.claude = {
+    den.aspects.ai.agents.claude = {
         includes = [den.aspects.ai];
         homeManager = {
             config,

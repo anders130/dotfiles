@@ -1,6 +1,6 @@
-{dots, ...}: {
-    dots.desktop.provides.spectra = {
-        includes = [dots.desktop.provides.game-overlay];
+{den, ...}: {
+    den.aspects.spectra = {
+        includes = [den.aspects.game-overlay];
         # the file programs.spectra.gaming.mangohudConfig.enable writes
         nixos.my.desktop.gameOverlay.mangohudConfig = "$HOME/.config/spectra/MangoHud.conf";
         homeManager = {config, ...}: {

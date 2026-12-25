@@ -35,7 +35,7 @@ in {
         });
     };
 
-    config.den.aspects.ai.provides.skills =
+    config.den.aspects.ai.skills =
         mapAttrs (
             name: r: {
                 homeManager = {

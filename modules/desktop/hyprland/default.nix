@@ -1,14 +1,14 @@
-{dots, ...}: {
+{den, ...}: {
     den.schema.host = {lib, ...}: {
         options.hyprland.primaryGpuPci = lib.mkOption {
             type = lib.types.str;
             default = "";
         };
     };
-    dots.desktop.provides.hyprland = {host, ...}: let
+    den.aspects.hyprland = {host, ...}: let
         primaryGpuPci = host.hyprland.primaryGpuPci or "";
     in {
-        includes = with dots.desktop.provides; [mime autostart];
+        includes = with den.aspects; [mime autostart];
         nixos = {
             pkgs,
             lib,

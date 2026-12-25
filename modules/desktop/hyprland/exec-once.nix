@@ -1,5 +1,5 @@
 {
-    dots.desktop.provides.hyprland.homeManager = {
+    den.aspects.hyprland.homeManager = {
         config,
         osConfig,
         pkgs,

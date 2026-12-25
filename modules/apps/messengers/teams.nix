@@ -1,10 +1,6 @@
-{
-    den,
-    dots,
-    ...
-}: {
+{den, ...}: {
     den.aspects.teams = {
-        includes = [den.aspects.desktop-entries dots.desktop.provides.window-rules dots.desktop.provides.live-theming dots.desktop.provides.accessibility];
+        includes = [den.aspects.desktop-entries den.aspects.window-rules den.aspects.live-theming den.aspects.accessibility];
         nixos = {
             config,
             lib,

@@ -1,5 +1,5 @@
-{dots, ...}: {
-    dots.apps.provides.browser.homeManager = {lib, ...}: let
+{
+    den.aspects.browser.homeManager = {lib, ...}: let
         inherit (lib) mkOption types;
     in {
         options.my.browser = {
@@ -32,10 +32,7 @@
                 description = "Websites restyled in the desktop's live colours, by their catppuccin/userstyles name (styles/<name>).";
             };
         };
-    };
-    den.aspects.browser = {
-        includes = [dots.apps.provides.browser];
-        homeManager.my.browser = {
+        config.my.browser = {
             themedSites = ["proton" "nixos-search"];
             defaultSearchEngine = "d";
             searchEngines = {

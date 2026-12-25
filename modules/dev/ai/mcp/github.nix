@@ -1,5 +1,5 @@
 {den, ...}: {
-    den.aspects.ai.provides.mcp.github = {
+    den.aspects.ai.mcp.github = {
         includes = [den.aspects.ai];
         homeManager.my.ai.providers.github.mcpServers.github = {
             type = "http";

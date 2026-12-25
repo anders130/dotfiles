@@ -1,8 +1,4 @@
-{
-    den,
-    dots,
-    ...
-}: {
+{den, ...}: {
     den.hosts.x86_64-linux.workstation = {
         users.jesse = {};
         hyprland.ttyAutostart = true;
@@ -10,7 +6,7 @@
     den.aspects.workstation = {
         readme.intro = "This is the configuration for my work laptop.";
         includes = with den.aspects; [
-            dots.desktop.provides.spectra
+            den.aspects.spectra
             desktop
 
             dev

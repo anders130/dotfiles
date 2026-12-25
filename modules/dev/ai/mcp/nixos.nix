@@ -1,5 +1,5 @@
 {den, ...}: {
-    den.aspects.ai.provides.mcp.nixos = {
+    den.aspects.ai.mcp.nixos = {
         includes = [den.aspects.ai];
         homeManager = {
             lib,

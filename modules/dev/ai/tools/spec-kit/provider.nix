@@ -1,5 +1,5 @@
 {
-    den.aspects.ai.provides.skills.spec-kit.homeManager = {
+    den.aspects.ai.skills.spec-kit.homeManager = {
         self',
         lib,
         ...

@@ -1,6 +1,6 @@
-{dots, ...}: {
-    dots.gaming.provides.minecraft.includes = [dots.desktop.provides.live-theming];
-    dots.gaming.provides.minecraft.homeManager = {
+{den, ...}: {
+    den.aspects.minecraft.includes = [den.aspects.live-theming];
+    den.aspects.minecraft.homeManager = {
         config,
         lib,
         pkgs,

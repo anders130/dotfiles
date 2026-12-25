@@ -1,8 +1,8 @@
-{dots, ...}: {
+{den, ...}: {
     flake-file.inputs.nvix.url = "github:anders130/nvix";
     flake-follows.exclude = ["nvix.nixpkgs"];
-    dots.shell.provides.nvix = {
-        includes = [dots.desktop.provides.live-theming];
+    den.aspects.nvix = {
+        includes = [den.aspects.live-theming];
         nixos = {
             config,
             lib,
