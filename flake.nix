@@ -10,9 +10,16 @@
             url = "github:sickn33/antigravity-awesome-skills";
             flake = false;
         };
-        caveman = {
-            url = "github:JuliusBrussee/caveman";
-            flake = false;
+        claude-setup = {
+            url = "path:/home/jesse/Projects/Private/claude-setup";
+            inputs = {
+                flake-parts.follows = "flake-parts";
+                git-hooks.follows = "git-hooks";
+                home-manager.follows = "home-manager";
+                import-tree.follows = "import-tree";
+                nixpkgs.follows = "nixpkgs";
+                treefmt-nix.follows = "treefmt-nix";
+            };
         };
         clock-mate = {
             url = "github:clock-mate/extension";
@@ -69,13 +76,6 @@
                 crane.follows = "crane";
                 nixpkgs.follows = "nixpkgs";
                 pre-commit.follows = "git-hooks";
-            };
-        };
-        llm-agents = {
-            url = "github:numtide/llm-agents.nix";
-            inputs = {
-                flake-parts.follows = "flake-parts";
-                systems.follows = "systems";
             };
         };
         nix-index-database = {
@@ -163,10 +163,6 @@
                 nixpkgs.follows = "nixpkgs";
                 systems.follows = "systems";
             };
-        };
-        superpowers = {
-            url = "github:obra/superpowers";
-            flake = false;
         };
         systems.url = "github:nix-systems/default-linux";
         tinted-terminal = {

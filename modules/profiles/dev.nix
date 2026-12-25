@@ -1,13 +1,13 @@
 {den, ...}: {
     den.aspects.dev = {
         includes = with den.aspects; [
-            ai.agents.claude
-            ai.agents.gemini
+            claude
             android
             direnv
             git
             project
         ];
+        homeManager.programs.claude-setup.accounts.private.dir = ".claude-personal";
         nixos = {pkgs, ...}: {
             my.nvix.type = "full";
             environment.systemPackages = with pkgs; [

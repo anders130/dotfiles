@@ -2,15 +2,14 @@
     den.aspects.work = {
         includes = with den.aspects; [
             zen-work
-            ai.agents.claude
-            ai.agents.github-copilot
+            claude
             git
             teams
         ];
         nixos.my.teams.browser = "zen-work";
-        homeManager.my = {
-            ai.agents.claude.work.dir = ".claude-work";
-            git.extraConfig = ''
+        homeManager = {
+            programs.claude-setup.accounts.work.dir = ".claude-work";
+            my.git.extraConfig = ''
                 [includeIf "gitdir:~/Projects/Work/"]
                     path = ~/Projects/Work/.gitconfig
             '';
