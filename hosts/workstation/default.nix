@@ -20,10 +20,8 @@
             displaylink
             fprint
 
-            kdeconnect
             obs
             virt-manager
-            dots.desktop.provides.nwg-displays
 
             (den.batteries.tty-autologin "jesse")
         ];

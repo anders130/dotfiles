@@ -6,7 +6,11 @@
             programs.noisetorch.enable = true;
             services.gnome.gnome-keyring.enable = true;
         };
-        homeManager = {pkgs, ...}: {
+        homeManager = {
+            config,
+            pkgs,
+            ...
+        }: {
             my.desktop.liveTheming.apps = ["obsidian"];
             home.packages = with pkgs; [
                 obsidian
@@ -18,7 +22,11 @@
                 snapshot # camera
                 gnome-calculator
             ];
-            xdg.userDirs.setSessionVariables = false;
+            xdg.userDirs = {
+                enable = true;
+                setSessionVariables = false;
+                desktop = config.home.homeDirectory; # stop making a Desktop directory
+            };
         };
     };
 }

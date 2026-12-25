@@ -24,16 +24,37 @@
                 vault.passkeys.enable = true;
                 files.portal.enable = true;
             };
+            # Files' drives, phones (MTP) and servers go through GVfs
+            services.gvfs.enable = true;
+            # Connect talks to kdeconnectd, which needs these open
+            networking.firewall = rec {
+                allowedTCPPortRanges = [
+                    {
+                        from = 1714;
+                        to = 1764;
+                    }
+                ];
+                allowedUDPPortRanges = allowedTCPPortRanges;
+            };
         };
-        homeManager = {config, ...}: {
+        homeManager = {
+            config,
+            pkgs,
+            ...
+        }: {
             imports = [inputs.spectra.homeManagerModules.default];
             programs.spectra = {
                 files.enable = true;
                 connect.enable = true;
             };
+            # Connect is the ui; kdeconnectd is its backend
+            services.kdeconnect = {
+                enable = true;
+                package = pkgs.kdePackages.kdeconnect-kde;
+                indicator = false;
+            };
             my.desktop = {
                 sharePicker = config.programs.spectra.sharePicker.binary;
-                mime.fileManager = ["spectra-files" "app" "toggle"];
             };
         };
     };

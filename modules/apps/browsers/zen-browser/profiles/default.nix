@@ -8,7 +8,6 @@
         inherit (lib) mkOption types mapAttrs optionalAttrs;
         baseExtensions =
             (with pkgs.firefox-addons; [
-                bitwarden
                 darkreader
                 github-file-icons
                 istilldontcareaboutcookies
@@ -57,7 +56,7 @@
                         };
                         keyboardShortcuts = [
                             {
-                                # interferes with bitwarden autofill ctrl+shift+l
+                                # interferes with password autofill ctrl+shift+l
                                 id = "key_inspector";
                                 disabled = true;
                             }

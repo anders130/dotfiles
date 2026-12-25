@@ -5,7 +5,6 @@
             decibels
             loupe
             kitty
-            nautilus
             zen-browser
         ];
         homeManager = {
@@ -24,7 +23,7 @@
             options.my.desktop.mime = {
                 browser = mkProg ["zen-beta"];
                 terminal = mkProg ["kitty"];
-                fileManager = mkProg ["nautilus" "--new-window"];
+                fileManager = mkProg ["spectra-files" "app" "toggle"];
                 imageViewer = mkProg ["loupe"];
                 videoPlayer = mkProg ["clapper"];
                 musicPlayer = mkProg ["decibels"];

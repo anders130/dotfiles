@@ -65,11 +65,6 @@
                         match = "zen.*";
                         opacity = "blur";
                     };
-                    bitwarden-extension = {
-                        matchType = "title";
-                        match = ''^(Extension: \(Bitwarden Password Manager\) - Bitwarden — Zen Browser)$'';
-                        noScreenShare = true;
-                    };
                     picture-in-picture = {
                         matchType = "initial_title";
                         match = "Picture-in-Picture";

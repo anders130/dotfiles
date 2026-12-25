@@ -11,7 +11,7 @@
                 "users" # allows any user to mount and umount
                 "nofail" # prevent system from failing if this drive doesn't mount
                 "rw" # read-write
-                "x-gvfs-show" # nautilus can see this drive
+                "x-gvfs-show" # file managers list this drive
             ];
         in {
             "/mnt/games" = {

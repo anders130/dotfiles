@@ -7,7 +7,7 @@
     flake-file.inputs.nixcord.url = "github:kaylorben/nixcord";
 
     den.aspects.discord = {
-        includes = [(den.batteries.insecure ["pnpm-10.29.2"]) den.aspects.desktop-entries dots.desktop.provides.live-theming dots.desktop.provides.accessibility];
+        includes = [den.aspects.desktop-entries dots.desktop.provides.live-theming dots.desktop.provides.accessibility];
         nixos = {pkgs, ...}: {
             my.desktop-entries.vesktop = {
                 package = "vesktop";

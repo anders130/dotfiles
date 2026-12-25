@@ -17,7 +17,6 @@
                 audio
                 printing
 
-                bitwarden
                 browser # personal search engines
                 discord
                 element
@@ -26,50 +25,27 @@
                 youtube-music
             ]);
 
-        nixos = {
-            config,
-            lib,
-            pkgs,
-            ...
-        }: let
-            spectra = config.programs ? spectra;
-            # With Spectra: start once its sign-ins are done (spectra-signed-in.target).
-            afterSignIn = cmd:
-                if spectra
-                then "spectra after-unlock -- ${cmd}"
-                else cmd;
+        nixos = let
+            # start once Spectra's sign-ins are done (spectra-signed-in.target)
+            afterSignIn = cmd: "spectra after-unlock -- ${cmd}";
         in {
-            my.desktop.autostart =
-                [
-                    {
-                        command = afterSignIn "signal-desktop --start-in-tray";
-                        afterKeyringUnlock = true;
-                    }
-                    {
-                        delay = 1.0;
-                        command = "noisetorch -i";
-                    }
-                    {
-                        command = afterSignIn "vesktop --start-minimized";
-                        afterTray = true;
-                    }
-                    {
-                        command = "ssh-add-all-keys";
-                        isApp = false;
-                    }
-                ]
-                # Spectra syncs Nextcloud itself (programs.spectra.nextcloud).
-                ++ lib.optional (!spectra) {
-                    command = "nextcloud --background";
+            my.desktop.autostart = [
+                {
+                    command = afterSignIn "signal-desktop --start-in-tray";
                     afterKeyringUnlock = true;
-                };
-            my.nautilus.terminal = "kitty";
-
-            environment.systemPackages = [
-                (pkgs.writeShellScriptBin "autostart" ''
-                    # hardware stuff
-                    xrandr --output ${config.my.desktop.mainMonitor} --primary
-                '')
+                }
+                {
+                    delay = 1.0;
+                    command = "noisetorch -i";
+                }
+                {
+                    command = afterSignIn "vesktop --start-minimized";
+                    afterTray = true;
+                }
+                {
+                    command = "ssh-add-all-keys";
+                    isApp = false;
+                }
             ];
         };
     };

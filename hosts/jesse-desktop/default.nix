@@ -21,7 +21,6 @@
             dots.gaming
             bottles
 
-            kdeconnect
             winapps
             obs
             virt-manager

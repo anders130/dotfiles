@@ -5,15 +5,8 @@
             lib,
             ...
         }: let
-            inherit (lib) mapAttrsToList mkOption types attrsToList;
-            inherit (builtins) filter head length;
+            inherit (lib) mapAttrsToList mkOption types;
             mkMonitorKernelParam = port: c: "video=${port}:${c.resolution}@${toString c.refreshRate}Hz";
-            getMainMonitorName = monitors: let
-                mainMonitors = filter (m: m.value.isMain) (attrsToList monitors);
-            in
-                if length mainMonitors == 0
-                then "DP-1"
-                else (head mainMonitors).name;
         in {
             options.my.desktop = {
                 monitors = mkOption {
@@ -48,11 +41,6 @@
                     );
                     default = {};
                     description = "Monitors to use";
-                };
-                mainMonitor = mkOption {
-                    type = types.str;
-                    default = getMainMonitorName config.my.desktop.monitors;
-                    description = "Name of the main monitor";
                 };
             };
             config.boot.kernelParams = mapAttrsToList mkMonitorKernelParam config.my.desktop.monitors;

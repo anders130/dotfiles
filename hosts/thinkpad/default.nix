@@ -18,8 +18,6 @@
 
             fprint
 
-            kdeconnect
-
             (den.batteries.tty-autologin "jesse")
         ];
 

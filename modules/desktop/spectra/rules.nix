@@ -8,9 +8,6 @@
                 (mkLayerRule "hyprpicker" {animation = "fade";})
                 (mkLayerRule "selection" {animation = "fade";}) # slurp
                 (mkLayerRule "wayfreeze" {animation = "fade";})
-                # Fuzzel
-                (mkLayerRule "launcher" {animation = "popin 80%";})
-                (mkLayerRule "launcher" {blur = true;})
                 # Shell (they move by themselves)
                 (mkLayerRule "spectra-(launcher|area-picker)" {no_anim = true;})
             ];

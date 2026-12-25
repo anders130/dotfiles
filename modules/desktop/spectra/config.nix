@@ -43,7 +43,6 @@
                     enable = true;
                     monitor = "right-of-main";
                 };
-                compat.caelestia_shortcuts = true;
                 polkit.enable = true;
                 welcome.extra = lib.optional osConfig.services.tailscale.enable {
                     name = "Tailscale is up";

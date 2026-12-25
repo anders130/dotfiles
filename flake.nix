@@ -10,17 +10,6 @@
             url = "github:sickn33/antigravity-awesome-skills";
             flake = false;
         };
-        caelestia-cli = {
-            url = "github:caelestia-dots/cli";
-            inputs = {
-                caelestia-shell.follows = "caelestia-shell";
-                nixpkgs.follows = "caelestia-shell/nixpkgs";
-            };
-        };
-        caelestia-shell = {
-            url = "github:caelestia-dots/shell";
-            inputs.caelestia-cli.follows = "caelestia-cli";
-        };
         caveman = {
             url = "github:JuliusBrussee/caveman";
             flake = false;
