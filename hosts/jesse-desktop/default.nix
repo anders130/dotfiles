@@ -9,12 +9,12 @@
     den.aspects.jesse-desktop = {
         readme.intro = "This is the configuration of my main computer.";
         includes = with den.aspects; [
-            den.aspects.spectra
+            spectra
             desktop
 
             dev
             work
-            den.aspects.gaming
+            gaming
             bottles
 
             winapps
@@ -59,9 +59,7 @@
 
         homeManager = {
             programs.spectra.nextcloud = {
-                enable = true;
                 settings.sync = {
-                    hidden = true;
                     folders = [
                         {
                             local = "~/Documents";

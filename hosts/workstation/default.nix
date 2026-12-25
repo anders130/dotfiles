@@ -6,8 +6,9 @@
     den.aspects.workstation = {
         readme.intro = "This is the configuration for my work laptop.";
         includes = with den.aspects; [
-            den.aspects.spectra
+            spectra
             desktop
+            laptop
 
             dev
             work
@@ -25,29 +26,16 @@
         nixos = {
             system.stateVersion = "24.05";
 
-            my = {
-                desktop.monitors.eDP-1 = {
-                    isMain = true;
-                    resolution = "1920x1200";
-                    refreshRate = 60;
-                };
-            };
-
-            programs.spectra.laptop.enable = true;
-
-            hardware.bluetooth.enable = true;
-
-            services = {
-                power-profiles-daemon.enable = true;
-                upower.enable = true;
+            my.desktop.monitors.eDP-1 = {
+                isMain = true;
+                resolution = "1920x1200";
+                refreshRate = 60;
             };
         };
 
         homeManager = {
             programs.spectra.nextcloud = {
-                enable = true;
                 settings.sync = {
-                    hidden = true;
                     folders = [
                         {
                             local = "~/Nextcloud";
@@ -59,10 +47,6 @@
                         }
                     ];
                 };
-            };
-            my.hyprland = {
-                animations.enable = false;
-                transparency.enable = false;
             };
         };
     };
