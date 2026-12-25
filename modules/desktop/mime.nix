@@ -5,7 +5,7 @@
             decibels
             loupe
             kitty
-            zen-browser
+            zen
         ];
         homeManager = {
             config,

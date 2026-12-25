@@ -8,7 +8,7 @@
         firefox-addons.url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
     };
 
-    den.aspects.zen-browser = {
+    den.aspects.zen = {
         includes = with den.aspects; [
             browser
         ];

@@ -1,7 +1,7 @@
 {den, ...}: {
     flake-file.inputs.clock-mate.url = "github:clock-mate/extension";
     den.aspects.zen-work = {
-        includes = [den.aspects.zen-browser];
+        includes = [den.aspects.zen];
         homeManager = {
             inputs',
             pkgs,

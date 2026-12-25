@@ -1,5 +1,5 @@
 {
-    den.aspects.zen-browser.homeManager = {
+    den.aspects.zen.homeManager = {
         config,
         lib,
         ...
