@@ -3,7 +3,7 @@
 
     den.aspects.discord = {
         nixos = {pkgs, ...}: {
-            my.desktop-entries.vesktop = {
+            my.desktopEntries.vesktop = {
                 package = "vesktop";
                 name = "discord";
                 desktopName = "Discord";

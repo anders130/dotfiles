@@ -7,9 +7,9 @@
     }: let
         inherit (pkgs) git jq writeShellApplication;
         mkEnabledOption = desc: lib.mkEnableOption desc // {default = true;};
-        cfg = config.my.programs.claude;
+        cfg = config.my.ai.claude;
     in {
-        options.my.programs.claude.statusline = {
+        options.my.ai.claude.statusline = {
             contextBar = mkEnabledOption "visual context window bar";
             directory = mkEnabledOption "current directory";
             fiveHourLimit = mkEnabledOption "5-hour rate limit";
@@ -39,7 +39,7 @@
                     + builtins.readFile ./statusline.sh;
             };
         in {
-            my.programs.claude.settings.statusLine = {
+            my.ai.claude.settings.statusLine = {
                 type = "command";
                 command = getExe statusline;
             };

@@ -5,7 +5,7 @@
         pkgs,
         ...
     }: {
-        my.programs.zen-browser.extensions.darkreader = {
+        my.zen.extensions.darkreader = {
             inherit (pkgs.firefox-addons.darkreader.passthru) addonId;
             default = {};
             settings =

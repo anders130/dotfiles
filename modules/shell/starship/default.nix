@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.starship = {
         nixos = {
             environment.sessionVariables.STARSHIP_CONFIG = "$HOME/.config/starship.toml";

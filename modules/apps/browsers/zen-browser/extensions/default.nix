@@ -72,7 +72,7 @@
                 EOF
             '';
     in {
-        options.my.programs.zen-browser.extensions = mkOption {
+        options.my.zen.extensions = mkOption {
             type = types.attrsOf (types.submodule {
                 options = {
                     addonId = mkOption {type = types.str;};
@@ -84,7 +84,7 @@
             default = {};
         };
         config = let
-            package = set-extension-settings config.my.programs.zen-browser.extensions;
+            package = set-extension-settings config.my.zen.extensions;
         in {
             home = {
                 packages = [package];

@@ -18,14 +18,14 @@
                 else {inherit (s) type url;} // optionalAttrs (s.headers != {}) {inherit (s) headers;};
             servers = mapAttrs (_: toCopilot) (config.my.ai.resolvedMcpServers.github-copilot.work or {});
         in {
-            options.my.programs.copilot.package = mkOption {
+            options.my.ai.copilot.package = mkOption {
                 type = types.package;
                 default = pkgs.llm-agents.copilot-cli;
                 description = "copilot-cli package to install (overridable for theming).";
             };
             config = {
                 home = {
-                    packages = [config.my.programs.copilot.package];
+                    packages = [config.my.ai.copilot.package];
                     file.".copilot/mcp-config.json" = mkIf (servers != {}) {
                         text = builtins.toJSON {mcpServers = servers;};
                     };

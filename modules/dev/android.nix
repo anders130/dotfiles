@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.android = {
         nixos = {config, ...}: {
             users.groups.kvm.members = config.users.normalUsers;

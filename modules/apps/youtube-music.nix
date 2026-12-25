@@ -1,7 +1,7 @@
-{...}: {
+_: {
     den.aspects.youtube-music = {
         nixos = {
-            my.desktop-entries.pear-desktop = {
+            my.desktopEntries.pear-desktop = {
                 package = "pear-desktop";
                 name = "youtube-music";
                 desktopName = "YT Music";

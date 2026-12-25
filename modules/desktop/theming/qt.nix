@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.theming = {
         nixos = {
             stylix.targets.qt.enable = true;

@@ -1,4 +1,4 @@
-{...}: {
+_: {
     flake-file.inputs.nvix.url = "github:anders130/nvix";
     flake-follows.exclude = ["nvix.nixpkgs"];
     den.aspects.nvix = {

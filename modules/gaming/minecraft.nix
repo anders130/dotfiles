@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.minecraft.homeManager = {
         config,
         lib,

@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.desktop = {
         nixos = {pkgs, ...}: {
             services.xserver.excludePackages = [pkgs.xterm];

@@ -22,7 +22,7 @@
             mcpFor = name: mapAttrs (_: toClaude) (config.my.ai.resolvedMcpServers.claude.${name} or {});
             withMcp = filterAttrs (name: _: mcpFor name != {}) instances;
         in {
-            options.my.programs.claude.settings = mkOption {
+            options.my.ai.claude.settings = mkOption {
                 type = types.attrs;
                 default = {};
                 description = "Freeform settings merged into every claude instance's settings.json.";
@@ -30,7 +30,7 @@
             config = {
                 my = {
                     ai.agents.claude.personal.dir = ".claude-personal";
-                    programs.claude.settings = {
+                    ai.claude.settings = {
                         includeCoAuthoredBy = false;
                         theme = "auto";
                     };
@@ -43,7 +43,7 @@
                     file =
                         mapAttrs' (_: agent:
                             nameValuePair "${agent.dir}/settings.json" {
-                                text = builtins.toJSON config.my.programs.claude.settings;
+                                text = builtins.toJSON config.my.ai.claude.settings;
                             })
                         instances;
                     activation =

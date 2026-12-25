@@ -1,4 +1,4 @@
-{...}: {
+_: {
     flake-file.inputs.hytale-launcher.url = "github:anders130/hytale-launcher-nix";
     den.aspects.hytale = {
         homeManager = {inputs', ...}: let

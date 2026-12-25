@@ -4,9 +4,9 @@
         lib,
         ...
     }: let
-        cfg = config.modules.initial-files;
+        cfg = config.my.initialFiles;
     in {
-        options.modules.initial-files = {
+        options.my.initialFiles = {
             file = lib.mkOption {
                 type = lib.types.attrsOf (
                     lib.types.submodule {

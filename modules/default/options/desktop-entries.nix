@@ -4,7 +4,7 @@
         lib,
         ...
     }: {
-        options.my.desktop-entries = lib.mkOption {
+        options.my.desktopEntries = lib.mkOption {
             type = lib.types.attrsOf (lib.types.submodule {
                 freeformType = lib.types.attrs;
                 options.package = lib.mkOption {
@@ -30,6 +30,6 @@
                     });
                 }
             )
-            config.my.desktop-entries;
+            config.my.desktopEntries;
     };
 }

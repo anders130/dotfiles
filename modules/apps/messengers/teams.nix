@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.teams = {
         nixos = {
             config,
@@ -11,7 +11,7 @@
                 description = "Command teams opens links with.";
             };
             config = lib.mkIf (config.my.teams.browser != null) {
-                my.desktop-entries.teams-for-linux = {
+                my.desktopEntries.teams-for-linux = {
                     package = "teams-for-linux";
                     name = "teams-for-linux";
                     exec = prev: let

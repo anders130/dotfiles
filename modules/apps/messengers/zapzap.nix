@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.zapzap = {
         homeManager = {
             config,
@@ -7,7 +7,7 @@
             ...
         }: {
             home.packages = [pkgs.zapzap];
-            modules.initial-files.file."${config.home.homeDirectory}/.config/ZapZap/ZapZap.conf".text = lib.generators.toINI {} {
+            my.initialFiles.file."${config.home.homeDirectory}/.config/ZapZap/ZapZap.conf".text = lib.generators.toINI {} {
                 notification.app = true;
                 system = {
                     background_message = false;

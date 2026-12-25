@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.steam = {
         nixos = {
             config,

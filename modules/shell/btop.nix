@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.btop.homeManager = {
         config,
         lib,

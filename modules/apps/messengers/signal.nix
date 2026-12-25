@@ -1,4 +1,4 @@
-{...}: {
+_: {
     den.aspects.signal.homeManager = {
         config,
         pkgs,

@@ -61,7 +61,7 @@
                 _, s = os.waitpid(pid, 0); sys.exit(os.waitstatus_to_exitcode(s))
             '';
     in {
-        my.programs.copilot.package = pkgs.llm-agents.copilot-cli.overrideAttrs (old: {
+        my.ai.copilot.package = pkgs.llm-agents.copilot-cli.overrideAttrs (old: {
             nativeBuildInputs = (old.nativeBuildInputs or []) ++ [pkgs.makeWrapper];
             postInstall =
                 (old.postInstall or "")
