@@ -1,7 +1,6 @@
 {
     inputs,
     config,
-    den,
     ...
 }: let
     inherit (config.flake.lib) style;
@@ -53,8 +52,6 @@ in {
             include ~/.config/kitty/live.conf
         '';
     };
-
-    den.aspects.kitty.includes = [den.aspects.live-theming];
     den.aspects.kitty.homeManager = {
         config,
         lib,

@@ -1,6 +1,5 @@
-{den, ...}: {
+{...}: {
     den.aspects.starship = {
-        includes = [den.aspects.live-theming];
         nixos = {
             environment.sessionVariables.STARSHIP_CONFIG = "$HOME/.config/starship.toml";
         };

@@ -11,8 +11,6 @@
     den.aspects.zen-browser = {
         includes = with den.aspects; [
             browser
-            window-rules
-            live-theming
         ];
         nixos.nixpkgs.overlays = [inputs.firefox-addons.outputs.overlays.default];
         homeManager = {

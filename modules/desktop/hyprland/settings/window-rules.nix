@@ -1,5 +1,4 @@
-{den, ...}: {
-    den.aspects.hyprland.includes = [den.aspects.window-rules];
+{...}: {
     den.aspects.hyprland.homeManager = {
         config,
         lib,

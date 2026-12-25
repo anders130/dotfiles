@@ -6,7 +6,6 @@
             hytale
             lethal-company
             lsfg-vk
-            game-overlay
         ];
         homeManager = {pkgs, ...}: {
             home.packages = with pkgs; [

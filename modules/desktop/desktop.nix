@@ -1,25 +1,20 @@
 {den, ...}: {
     den.aspects.desktop = {
-        includes =
-            (with den.aspects; [
-                mime
-                autostart
-                monitors
-                hidden-apps
-            ])
-            ++ (with den.aspects; [
-                theming
+        includes = with den.aspects; [
+            mime
+            monitors
+            theming
 
-                audio
-                printing
+            audio
+            printing
 
-                browser # personal search engines
-                discord
-                element
-                qutebrowser
-                signal
-                youtube-music
-            ]);
+            browser # personal search engines
+            discord
+            element
+            qutebrowser
+            signal
+            youtube-music
+        ];
 
         nixos = let
             # start once Spectra's sign-ins are done (spectra-signed-in.target)

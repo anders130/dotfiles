@@ -10,8 +10,6 @@
     den.aspects.spectra = {
         includes = with den.aspects; [
             hyprland
-            live-theming
-            accessibility
             mime
             browser
         ];

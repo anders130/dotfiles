@@ -1,5 +1,4 @@
-{den, ...}: {
-    den.aspects.btop.includes = [den.aspects.live-theming];
+{...}: {
     den.aspects.btop.homeManager = {
         config,
         lib,

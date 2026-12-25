@@ -1,6 +1,5 @@
-{den, ...}: {
+{...}: {
     den.aspects.youtube-music = {
-        includes = [den.aspects.desktop-entries];
         nixos = {
             my.desktop-entries.pear-desktop = {
                 package = "pear-desktop";

@@ -1,5 +1,5 @@
 {
-    den.aspects.live-theming.homeManager = {lib, ...}: let
+    den.default.homeManager = {lib, ...}: let
         inherit (lib) mkEnableOption mkOption types;
     in {
         options.my.desktop.liveTheming = {

@@ -1,7 +1,6 @@
-{den, ...}: {
+{...}: {
     flake-file.inputs.hytale-launcher.url = "github:anders130/hytale-launcher-nix";
     den.aspects.hytale = {
-        includes = [den.aspects.game-overlay];
         homeManager = {inputs', ...}: let
             launcher = inputs'.hytale-launcher.packages.default;
         in {

@@ -1,6 +1,5 @@
-{den, ...}: {
+{...}: {
     den.aspects.steam = {
-        includes = [den.aspects.game-overlay];
         nixos = {
             config,
             lib,

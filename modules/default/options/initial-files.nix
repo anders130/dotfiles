@@ -1,5 +1,5 @@
 {
-    den.aspects.initial-files.homeManager = {
+    den.default.homeManager = {
         config,
         lib,
         ...

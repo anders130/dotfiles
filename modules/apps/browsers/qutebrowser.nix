@@ -1,6 +1,6 @@
 {den, ...}: {
     den.aspects.qutebrowser = {
-        includes = [den.aspects.browser den.aspects.live-theming];
+        includes = [den.aspects.browser];
         homeManager = {
             config,
             lib,

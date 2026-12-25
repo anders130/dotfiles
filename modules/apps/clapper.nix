@@ -1,6 +1,5 @@
-{den, ...}: {
+{...}: {
     den.aspects.clapper = {
-        includes = [den.aspects.window-rules];
         homeManager = {pkgs, ...}: {
             home.packages = [pkgs.clapper];
             my.desktop.windowRules.clapper = {

@@ -1,6 +1,5 @@
-{den, ...}: {
+{...}: {
     den.aspects.atuin = {
-        includes = [den.aspects.live-theming];
         homeManager = {
             config,
             lib,

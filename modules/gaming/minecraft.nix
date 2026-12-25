@@ -1,5 +1,4 @@
-{den, ...}: {
-    den.aspects.minecraft.includes = [den.aspects.live-theming];
+{...}: {
     den.aspects.minecraft.homeManager = {
         config,
         lib,

@@ -1,12 +1,7 @@
-{
-    inputs,
-    den,
-    ...
-}: {
+{inputs, ...}: {
     flake-file.inputs.nixcord.url = "github:kaylorben/nixcord";
 
     den.aspects.discord = {
-        includes = [den.aspects.desktop-entries den.aspects.live-theming den.aspects.accessibility];
         nixos = {pkgs, ...}: {
             my.desktop-entries.vesktop = {
                 package = "vesktop";

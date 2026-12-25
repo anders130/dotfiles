@@ -1,7 +1,6 @@
 {
     inputs,
     config,
-    den,
     ...
 }: let
     inherit (config.flake.lib) style;
@@ -103,8 +102,6 @@ in {
             (lib.mkOrder 2000 "source-file -q ~/.config/tmux/live.conf")
         ];
     };
-
-    den.aspects.tmux.includes = [den.aspects.live-theming];
     den.aspects.tmux.homeManager = {
         config,
         lib,

@@ -1,5 +1,5 @@
 {
-    den.aspects.desktop-entries.nixos = {
+    den.default.nixos = {
         config,
         lib,
         ...

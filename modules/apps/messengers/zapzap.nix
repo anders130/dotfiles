@@ -1,6 +1,5 @@
-{den, ...}: {
+{...}: {
     den.aspects.zapzap = {
-        includes = [den.aspects.initial-files];
         homeManager = {
             config,
             lib,

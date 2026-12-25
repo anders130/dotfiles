@@ -1,5 +1,5 @@
 {
-    den.aspects.autostart = {
+    den.default = {
         nixos = {lib, ...}: let
             inherit (lib) mkOption types;
         in {

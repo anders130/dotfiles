@@ -1,6 +1,5 @@
-{den, ...}: {
+{...}: {
     den.aspects.yazi = {
-        includes = [den.aspects.hidden-apps];
         homeManager = {config, ...}: {
             my.desktop.hiddenApps = ["yazi"];
             programs.yazi = {

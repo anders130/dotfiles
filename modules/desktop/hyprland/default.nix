@@ -8,7 +8,7 @@
     den.aspects.hyprland = {host, ...}: let
         primaryGpuPci = host.hyprland.primaryGpuPci or "";
     in {
-        includes = with den.aspects; [mime autostart];
+        includes = with den.aspects; [mime];
         nixos = {
             pkgs,
             lib,

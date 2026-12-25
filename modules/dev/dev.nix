@@ -3,12 +3,10 @@
         includes = with den.aspects; [
             ai.agents.claude
             ai.agents.gemini
-            ai.tools.spec-kit
             android
             direnv
             git
             project
-            sops
         ];
         nixos = {pkgs, ...}: {
             my.nvix.type = "full";
