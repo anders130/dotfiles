@@ -13,7 +13,7 @@
                 ExecStart = "${pkgs.wsl-vpnkit}/bin/wsl-vpnkit";
                 Type = "idle";
                 Restart = "always";
-                KillMde = "mixed";
+                KillMode = "mixed";
             };
         };
     };

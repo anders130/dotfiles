@@ -47,25 +47,6 @@ Later deploys from the desktop:
 rebuild switch --host thinkpad --target-host jesse@jesse-thinkpad.local --sudo --ask-sudo-password
 ```
 
-Boot a NixOS live USB and clone this repo:
-
-```bash
-git clone https://github.com/anders130/dotfiles
-cd dotfiles
-```
-
-Partition (**erases the disks below**) and install:
-
-| Disk  | Size | Format | Mount |
-| ----- | ---- | ------ | ----- |
-| nixos | 512M | vfat   | /boot |
-| nixos | 100% | -      | -     |
-
-```bash
-sudo nix run github:nix-community/disko -- --mode disko --flake .#thinkpad
-nixos-install --flake .#thinkpad
-```
-
 ## Unlock with the TPM
 
 After Secure-Boot is enrolled (PCR 7 is the Secure-Boot state, so enrolling earlier breaks the unlock):

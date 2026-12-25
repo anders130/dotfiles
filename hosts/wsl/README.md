@@ -2,7 +2,7 @@
 
 # :warning: Disclaimer
 
-**I no longer use WSL and therefore can't guarrantee that this host works correctly.**
+**I no longer use WSL and therefore can't guarantee that this host works correctly.**
 
 ## Installation
 

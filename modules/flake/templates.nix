@@ -1,15 +1,9 @@
 {
-    flake.templates = {
-        default = {
-            path = ./default;
-            description = "default flake template";
-            welcomeText = ''
-                Use this template as a starting point for your own flakes.
-            '';
-        };
+    flake.templates = rec {
+        default = simple;
 
         python = {
-            path = ./python;
+            path = ../../templates/python;
             description = "python development template";
             welcomeText = ''
                 This template is a minimal python development template, that uses pytest for testing and pyproject for the project structure.
@@ -17,7 +11,7 @@
         };
 
         simple = {
-            path = ./simple;
+            path = ../../templates/simple;
             description = "simple dev environment with no pre-installed packages";
             welcomeText = ''
                 This template is a basic dev environment with no pre-installed packages.
@@ -26,7 +20,7 @@
         };
 
         slidev = {
-            path = ./slidev;
+            path = ../../templates/slidev;
             description = "slidev presentation template";
             welcomeText = ''
                 This template is a slidev presentation template.
@@ -35,7 +29,7 @@
         };
 
         typst = {
-            path = ./typst;
+            path = ../../templates/typst;
             description = "typst development template using typix";
             welcomeText = ''
                 This template is a typst development environment using typix for getting started. For more information, have a look at the typix documentation.

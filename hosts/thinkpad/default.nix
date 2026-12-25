@@ -7,6 +7,7 @@
         hostName = "jesse-thinkpad";
         users.jesse = {};
         hyprland.ttyAutostart = true;
+        disko.readmeInstall = false; # nixos-anywhere, see readme.nix
     };
     den.aspects.thinkpad = {
         readme.intro = "This is the configuration of my personal laptop, a Lenovo ThinkPad E14 Gen 7 (Intel).";

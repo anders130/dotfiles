@@ -13,7 +13,7 @@
             intro = ''
                 # :warning: Disclaimer
 
-                **I no longer use WSL and therefore can't guarrantee that this host works correctly.**
+                **I no longer use WSL and therefore can't guarantee that this host works correctly.**
             '';
             install = ''
                 Set up WSL from Windows (reboot Windows after the first step):

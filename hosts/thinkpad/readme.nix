@@ -1,6 +1,6 @@
 {
-    den.aspects.thinkpad.readme = {lib, ...}: {
-        install = lib.mkForce ''
+    den.aspects.thinkpad.readme = {
+        install = ''
             Installed from another machine with [nixos-anywhere](https://github.com/nix-community/nixos-anywhere); this **erases `/dev/nvme0n1`** (layout in `disks.nix`).
 
             1. **On the laptop**: put the BIOS into Secure-Boot setup mode, boot a NixOS live USB, connect to the network and note the IP (`ip a`).
