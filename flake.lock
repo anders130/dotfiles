@@ -305,11 +305,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798287797,
-        "narHash": "sha256-kpf7qI5yDdNLiMaVDpnw7dl0A5rIeOb/nEMgRqILZHQ=",
+        "lastModified": 1798324112,
+        "narHash": "sha256-MLzXRmiKEDXQok57UDryngUNvwhTkYnJG3kpES13hMo=",
         "owner": "anders130",
         "repo": "claude-setup",
-        "rev": "185cb16e56e554e18dc1f08e1de911bec99df71a",
+        "rev": "706c4c4765b32c396042257ffe42bcccafc5a498",
         "type": "github"
       },
       "original": {
