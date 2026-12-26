@@ -13,6 +13,7 @@
             laptop
 
             dev
+            home-vpn
 
             fingerprint
 
@@ -21,6 +22,7 @@
 
         nixos = {
             system.stateVersion = "26.11";
+            my.homeVpn.configFile = ./home-vpn.conf;
 
             my.desktop.monitors.eDP-1 = {
                 isMain = true;

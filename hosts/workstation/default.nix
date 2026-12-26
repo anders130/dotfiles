@@ -12,6 +12,7 @@
 
             dev
             work
+            home-vpn
 
             amdgpu
             displaylink
@@ -25,6 +26,7 @@
 
         nixos = {
             system.stateVersion = "24.05";
+            my.homeVpn.configFile = ./home-vpn.conf;
 
             my.desktop.monitors.eDP-1 = {
                 isMain = true;
