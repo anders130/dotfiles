@@ -1,5 +1,5 @@
 {
-    den.aspects.hyprland.homeManager = {config, ...}: {
+    den.aspects.hyprland.homeManager = {
         wayland.windowManager.hyprland.settings.config = {
             general = {
                 layout = "dwindle";
@@ -16,8 +16,5 @@
                 vrr = 2;
             };
         };
-        my.hyprland.execOnce = [
-            "hyprctl setcursor ${config.stylix.cursor.package.name} ${toString config.stylix.cursor.size}"
-        ];
     };
 }

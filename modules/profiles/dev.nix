@@ -14,7 +14,12 @@
                 tokei
                 nix-melt
                 statix
-                devenv
+                # TODO: remove once devenv's nix fork builds against libgit2 2.x
+                (devenv.override {
+                    nixVersions =
+                        nixVersions
+                        // {nixComponents_git = nixVersions.nixComponents_git.overrideScope (_: _: {inherit libgit2;});};
+                })
             ];
             services.tailscale.enable = true;
         };

@@ -32,7 +32,7 @@ in {
                 shell.settings.theme.scheme = "${pkgs.base16-schemes}/share/themes/${style.scheme}.yaml";
                 theming = {
                     enable = true;
-                    apps = config.my.desktop.liveTheming.apps ++ ["hyprland" "gtk" "icons" "palette" "dconf" "kvantum"];
+                    apps = config.my.desktop.liveTheming.apps ++ ["hyprland" "gtk" "icons" "palette" "dconf" "kvantum" "cursor"];
                     stylixTargetsOff = ["all"];
                     portal.activation = true;
                     settings.web.styles = config.my.browser.themedSites;

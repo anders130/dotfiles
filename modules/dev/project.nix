@@ -25,6 +25,13 @@ in {
                         env = "tmux";
                         pkg = self'.packages.tmux;
                     };
+                    # TODO: remove once nixpkgs television installs its man page again
+                    picker = {
+                        env = "tv";
+                        pkg = pkgs.television.overrideAttrs (old: {
+                            postInstall = lib.replaceStrings ["installManPage target/${pkgs.stdenv.hostPlatform.rust.cargoShortTarget}/assets/tv.1"] [""] old.postInstall;
+                        });
+                    };
                     palette = with (style.colors pkgs lib).withHashtag; [
                         base00
                         base08

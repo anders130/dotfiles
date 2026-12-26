@@ -1,6 +1,16 @@
 {den, ...}: {
     den.aspects.qutebrowser = {
         includes = [den.aspects.browser];
+        # TODO: remove once nixpkgs pykeepass tests pass with pyotp 2.12+
+        nixos.nixpkgs.overlays = [
+            (_: prev: {
+                pythonPackagesExtensions =
+                    prev.pythonPackagesExtensions
+                    ++ [
+                        (_: pyprev: {pykeepass = pyprev.pykeepass.overridePythonAttrs (_: {doCheck = false;});})
+                    ];
+            })
+        ];
         homeManager = {
             config,
             lib,

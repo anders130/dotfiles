@@ -1,7 +1,7 @@
 {inputs, ...}: {
     flake-file.inputs = {
         claude-setup = {
-            url = "path:/home/jesse/Projects/Private/claude-setup";
+            url = "github:anders130/claude-setup";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         antigravity = {
@@ -23,6 +23,7 @@
                 settings = {
                     includeCoAuthoredBy = false;
                     theme = "auto";
+                    env.CAVEMAN_DEFAULT_MODE = "off";
                 };
                 plugins = with pkgs.claude-plugins; [
                     caveman

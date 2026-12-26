@@ -11,7 +11,7 @@
             flake = false;
         };
         claude-setup = {
-            url = "path:/home/jesse/Projects/Private/claude-setup";
+            url = "github:anders130/claude-setup";
             inputs = {
                 flake-parts.follows = "flake-parts";
                 git-hooks.follows = "git-hooks";
