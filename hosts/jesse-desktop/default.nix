@@ -23,6 +23,7 @@
             zapzap
 
             openrgb
+            wake-on-lan
             (den.batteries.tty-autologin "jesse")
         ];
 
