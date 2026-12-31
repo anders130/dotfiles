@@ -1797,11 +1797,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798324640,
-        "narHash": "sha256-LEN7s5Hjzsc6p+fAaaYZqvHoM9Dky69gUGLshkmaHK4=",
+        "lastModified": 1798378618,
+        "narHash": "sha256-ZSayktemqfJ/ksxTo/QM6z2LAnmwO+HMt5VF5kfE9ZU=",
         "owner": "anders130",
         "repo": "nvix",
-        "rev": "e0f4e730b60f3faf614d1dfd5b83bdbe20f5ad00",
+        "rev": "5dc28eed466ac9a1b616fec6ec73afe227f1b5e0",
         "type": "github"
       },
       "original": {
