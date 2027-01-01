@@ -17,7 +17,6 @@
             gaming
             bottles
 
-            winapps
             obs
             virt-manager
             zapzap

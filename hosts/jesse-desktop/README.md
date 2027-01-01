@@ -24,23 +24,3 @@ Partition (**erases the disks below**) and install:
 sudo nix run github:nix-community/disko -- --mode disko --flake .#jesse-desktop
 nixos-install --flake .#jesse-desktop
 ```
-
-## WinApps
-
-Start the Windows VM:
-
-```bash
-systemctl start WinApps
-```
-
-Open the noVNC web interface at <http://localhost:8006>, then wait for the download to finish and Windows to install (may take a while).
-
-Set up the `.desktop` files winapps creates:
-
-```bash
-winapps-setup
-```
-
-1. Select `Install`
-2. Select `System`
-3. Select `Automatic`

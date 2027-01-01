@@ -173,14 +173,6 @@
             url = "github:anders130/treefmt-nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        winapps = {
-            url = "github:winapps-org/winapps";
-            inputs = {
-                flake-compat.follows = "flake-compat";
-                flake-utils.follows = "flake-utils";
-                nixpkgs.follows = "nixpkgs";
-            };
-        };
         wrapper-modules = {
             url = "github:BirdeeHub/nix-wrapper-modules";
             inputs.nixpkgs.follows = "nixpkgs";
