@@ -33,6 +33,10 @@
                 skills.clean-code = "${inputs.antigravity}/skills/clean-code";
                 mcpServers = {inherit (pkgs.claude-mcp) nixos;};
                 statusline = ["account" "model" "context" "tokens" "limits" "branch"];
+                remotePaste = {
+                    enable = true;
+                    sshAuthSock = "keyring/ssh";
+                };
             };
         };
     };

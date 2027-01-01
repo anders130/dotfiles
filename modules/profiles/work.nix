@@ -8,7 +8,10 @@
         ];
         nixos.my.teams.browser = "zen-work";
         homeManager = {
-            programs.claude-setup.accounts.work.dir = ".claude-work";
+            programs.claude-setup.accounts.work = {
+                dir = ".claude-work";
+                browser = ["zen-work"];
+            };
             my.git.extraConfig = ''
                 [includeIf "gitdir:~/Projects/Work/"]
                     path = ~/Projects/Work/.gitconfig
